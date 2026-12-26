@@ -1,0 +1,10 @@
+server
+node_modules
+dist
+.env
+.env.local
+server/.env
+BPSC_PREPZONE_AUDIT_REPORT.md
+BPSC_QUESTION_BANK_REPORT.md
+DEVELOPMENT_STATUS.md
+*.log
