@@ -9,6 +9,7 @@ import authRoutes from './routes/authRoutes.js';
 import syllabusRoutes from './routes/syllabusRoutes.js';
 import practiceRoutes from './routes/practiceRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import aiRoutes from './routes/aiRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { sanitizeInputs } from './middleware/sanitize.js';
 
@@ -102,6 +103,7 @@ app.use('/api/auth/reset-password', noStore, strictAuthLimiter);
 app.use('/api/auth', noStore, authLimiter, authRoutes);
 app.use('/api', syllabusRoutes);
 app.use('/api', noStore, practiceRoutes);
+app.use('/api/ai', noStore, aiRoutes);
 app.use('/api/admin', noStore, adminRoutes);
 
 app.use(notFoundHandler);

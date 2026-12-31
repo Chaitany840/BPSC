@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
+  Activity,
   BarChart3,
   Bookmark,
   BookOpen,
@@ -19,10 +20,12 @@ import {
   Moon,
   Newspaper,
   RefreshCw,
+  Shield,
   ShieldCheck,
   Sun,
   Target,
   User,
+  Video,
   X,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
@@ -112,8 +115,27 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       : []),
   ];
 
+  const isDaroga = location.pathname.startsWith('/daroga');
+
+  const darogaNavItems = [
+    { to: '/daroga/dashboard', icon: LayoutDashboard, label: { en: 'Daroga Dashboard', hi: 'दरोगा डैशबोर्ड' } },
+    { to: '/daroga/syllabus', icon: BookOpen, label: { en: 'Daroga Syllabus', hi: 'दरोगा पाठ्यक्रम' } },
+    { to: '/daroga/classroom', icon: Video, label: { en: 'AI Classroom', hi: 'AI क्लासरूम' } },
+    { to: '/daroga/practice', icon: Target, label: { en: 'MCQ Practice', hi: 'MCQ अभ्यास' } },
+    { to: '/daroga/pyq', icon: FileText, label: { en: 'Daroga PYQs', hi: 'दरोगा PYQ' } },
+    { to: '/daroga/mock-tests', icon: FileCheck2, label: { en: 'Mock Tests (+2/-0.2)', hi: 'मॉक टेस्ट (+2/-0.2)' } },
+    { to: '/daroga/physical', icon: Activity, label: { en: 'Physical (PST/PET)', hi: 'शारीरिक (PST/PET)' } },
+    { to: '/daroga/analytics', icon: BarChart3, label: { en: 'Daroga Analytics', hi: 'प्रदर्शन विश्लेषण' } },
+    { to: '/profile', icon: User, label: { en: 'My Profile', hi: 'मेरी प्रोफ़ाइल' } },
+    ...(user?.role === 'admin'
+      ? [{ to: '/admin', icon: ShieldCheck, label: { en: 'Admin Dashboard', hi: 'एडमिन डैशबोर्ड' } }]
+      : []),
+  ];
+
+  const activeNavItems = isDaroga ? darogaNavItems : navItems;
+
   const isNavActive = (to: string) => {
-    if (to === '/') return location.pathname === '/';
+    if (to === '/') return location.pathname === '/' || location.pathname === '/bpsc';
     return location.pathname.startsWith(to);
   };
 
@@ -164,12 +186,42 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </button>
         </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 py-5">
-          <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-blue-200/60">
-            {lang === 'hi' ? 'अध्ययन केंद्र' : 'Practice Hub'}
+        {/* Exam Switcher */}
+        <div className="border-b border-white/10 px-3 py-3">
+          <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-black/20 p-1">
+            <NavLink
+              to="/"
+              onClick={() => setSidebarOpen(false)}
+              className={`flex items-center justify-center gap-1 rounded-lg py-1.5 text-xs font-bold transition ${
+                !isDaroga ? 'bg-[#E86C1A] text-white shadow' : 'text-blue-200 hover:text-white'
+              }`}
+            >
+              <GraduationCap className="h-3.5 w-3.5" /> BPSC
+            </NavLink>
+            <NavLink
+              to="/daroga/dashboard"
+              onClick={() => setSidebarOpen(false)}
+              className={`flex items-center justify-center gap-1 rounded-lg py-1.5 text-xs font-bold transition ${
+                isDaroga ? 'bg-violet-600 text-white shadow' : 'text-blue-200 hover:text-white'
+              }`}
+            >
+              <Shield className="h-3.5 w-3.5" /> Daroga
+            </NavLink>
           </div>
-          {navItems.map((item) => {
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 py-4">
+          <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-blue-200/60">
+            {isDaroga
+              ? lang === 'hi'
+                ? 'बिहार दरोगा अकादमी'
+                : 'Bihar Daroga Academy'
+              : lang === 'hi'
+              ? 'अध्ययन केंद्र'
+              : 'Practice Hub'}
+          </div>
+          {activeNavItems.map((item) => {
             const Icon = item.icon;
             const active = isNavActive(item.to);
             return (

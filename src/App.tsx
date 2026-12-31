@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider } from '@/context/AppContext';
 import { AuthProvider } from '@/context/AuthContext';
+import { DarogaProvider } from '@/context/DarogaContext';
 import { Layout } from '@/components/Layout';
 import { AdminRoute } from '@/components/ProtectedRoute';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -30,6 +31,16 @@ const ForgotPasswordPage = lazy(() => import('@/pages/ForgotPasswordPage').then(
 const ProfilePage = lazy(() => import('@/pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
 const AdminDashboardPage = lazy(() => import('@/pages/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage })));
 
+// Bihar Daroga (BPSSC SI) Academy routes
+const DarogaDashboardPage = lazy(() => import('@/pages/daroga/DarogaDashboardPage').then((m) => ({ default: m.DarogaDashboardPage })));
+const DarogaSyllabusPage = lazy(() => import('@/pages/daroga/DarogaSyllabusPage').then((m) => ({ default: m.DarogaSyllabusPage })));
+const DarogaClassroomPage = lazy(() => import('@/pages/daroga/DarogaClassroomPage').then((m) => ({ default: m.DarogaClassroomPage })));
+const DarogaPracticePage = lazy(() => import('@/pages/daroga/DarogaPracticePage').then((m) => ({ default: m.DarogaPracticePage })));
+const DarogaPYQPage = lazy(() => import('@/pages/daroga/DarogaPYQPage').then((m) => ({ default: m.DarogaPYQPage })));
+const DarogaMockTestsPage = lazy(() => import('@/pages/daroga/DarogaMockTestsPage').then((m) => ({ default: m.DarogaMockTestsPage })));
+const DarogaPhysicalPage = lazy(() => import('@/pages/daroga/DarogaPhysicalPage').then((m) => ({ default: m.DarogaPhysicalPage })));
+const DarogaAnalyticsPage = lazy(() => import('@/pages/daroga/DarogaAnalyticsPage').then((m) => ({ default: m.DarogaAnalyticsPage })));
+
 const PageFallback: React.FC = () => (
   <div className="pz-card mx-auto my-8 max-w-md p-8 text-center text-sm font-medium text-slate-500">
     Loading module...
@@ -40,7 +51,8 @@ export const App: React.FC = () => {
   return (
     <AuthProvider>
       <AppProvider>
-        <BrowserRouter>
+        <DarogaProvider>
+          <BrowserRouter>
           <Layout>
             <ErrorBoundary>
               <Suspense fallback={<PageFallback />}>
@@ -83,12 +95,33 @@ export const App: React.FC = () => {
                     }
                   />
 
+                  {/* BPSC Multi-Exam Route Aliases */}
+                  <Route path="/bpsc" element={<DashboardPage />} />
+                  <Route path="/bpsc/dashboard" element={<DashboardPage />} />
+                  <Route path="/bpsc/syllabus" element={<SubjectsPage />} />
+                  <Route path="/bpsc/practice" element={<PracticeEnginePage />} />
+                  <Route path="/bpsc/pyq" element={<PYQPage />} />
+                  <Route path="/bpsc/mock-tests" element={<MockTestsPage />} />
+                  <Route path="/bpsc/analytics" element={<AnalyticsPage />} />
+
+                  {/* Bihar Daroga (BPSSC SI) Academy Routes */}
+                  <Route path="/daroga" element={<DarogaDashboardPage />} />
+                  <Route path="/daroga/dashboard" element={<DarogaDashboardPage />} />
+                  <Route path="/daroga/syllabus" element={<DarogaSyllabusPage />} />
+                  <Route path="/daroga/classroom" element={<DarogaClassroomPage />} />
+                  <Route path="/daroga/practice" element={<DarogaPracticePage />} />
+                  <Route path="/daroga/pyq" element={<DarogaPYQPage />} />
+                  <Route path="/daroga/mock-tests" element={<DarogaMockTestsPage />} />
+                  <Route path="/daroga/physical" element={<DarogaPhysicalPage />} />
+                  <Route path="/daroga/analytics" element={<DarogaAnalyticsPage />} />
+
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </Suspense>
             </ErrorBoundary>
           </Layout>
         </BrowserRouter>
+        </DarogaProvider>
       </AppProvider>
     </AuthProvider>
   );
