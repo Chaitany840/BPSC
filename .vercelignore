@@ -1,4 +1,8 @@
 server
+android
+ios
+capacitor.config.ts
+.github
 node_modules
 dist
 .env
