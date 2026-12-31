@@ -18,6 +18,8 @@ jobs:
   build-android:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -84,3 +86,17 @@ jobs:
           path: BPSC-PrepZone-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish direct-download APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: BPSC PrepZone Android APK (Latest)
+          body: |
+            Direct-install Android debug APK for **BPSC PrepZone** (`com.bpscprepzone.app`).
+            - Requires Android 8.0+ (`minSdk 26`, `targetSdk 37`)
+            - Download `BPSC-PrepZone-debug.apk` directly on your Android phone and tap to install (enable "Install unknown apps" if prompted).
+            - Live web app: https://bpsc-eta.vercel.app
+          files: BPSC-PrepZone-debug.apk
+          prerelease: true
+          make_latest: "true"
