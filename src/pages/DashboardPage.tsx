@@ -38,6 +38,7 @@ import {
 import { QuestionOfTheDay } from '@/components/QuestionOfTheDay';
 import { SubjectIcon } from '@/components/SubjectIcon';
 import { SyllabusDisclaimer } from '@/components/SyllabusDisclaimer';
+import { ExamSwitchCards } from '@/components/ExamSwitchCards';
 
 export const DashboardPage: React.FC = () => {
   const {
@@ -103,6 +104,9 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      {/* Multi-Examination Hub Selector */}
+      <ExamSwitchCards />
+
       {/* Hero Welcome Banner */}
       <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F2547] via-[#163361] to-[#1E3A6E] p-6 text-white shadow-lg sm:p-7">
         <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#E86C1A]/20 blur-2xl" />

@@ -21,3 +21,9 @@ server/.env.local
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# AI Class Factory local secrets & temp outputs
+ai-class-factory/.env
+ai-class-factory/exports/
+**/__pycache__/
+*.pyc
