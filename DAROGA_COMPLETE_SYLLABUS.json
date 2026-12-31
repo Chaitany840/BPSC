@@ -1,0 +1,524 @@
+{
+  "exam_id": "BIHAR_DAROGA",
+  "conducting_body": "BPSSC (Bihar Police Subordinate Services Commission)",
+  "official_portal": "https://bpssc.bihar.gov.in",
+  "pattern_note": "Prelims (100 Qs / 200 marks, +2 / -0.2, 30% qualifying), Mains Paper-I Hindi (100 Qs / 200 marks, 30% qualifying), Mains Paper-II GS + Math/Reasoning (100 Qs / 200 marks, +2 / -0.2, MERIT DECIDING). Topic breakdowns below include official areas plus clearly marked supplementary preparation topics.",
+  "total_subjects": 24,
+  "subjects": [
+    {
+      "id": "indian-history",
+      "name_en": "Indian History",
+      "name_hi": "भारतीय इतिहास",
+      "batch": 1,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "hist-overview",
+          "name_en": "Historical Sources & Chronology",
+          "name_hi": "ऐतिहासिक स्रोत एवं कालक्रम",
+          "topics": [
+            { "id": "hist-sources", "name_en": "Archaeological & Literary Sources", "name_hi": "पुरातात्विक एवं साहित्यिक स्रोत", "subtopics": ["Inscriptions", "Numismatics", "Foreign Travellers"], "objectives": "Identify key historical sources and travellers." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ancient-history",
+      "name_en": "Ancient History",
+      "name_hi": "प्राचीन इतिहास",
+      "batch": 1,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "ivc-vedic",
+          "name_en": "Indus Valley & Vedic Civilization",
+          "name_hi": "सिंधु घाटी एवं वैदिक सभ्यता",
+          "topics": [
+            { "id": "ivc-sites", "name_en": "IVC Sites & Town Planning", "name_hi": "सिंधु स्थल एवं नगर नियोजन", "subtopics": ["Harappa", "Mohenjo-Daro", "Lothal", "Dholavira"], "objectives": "Memorize major sites, rivers, and discoveries." },
+            { "id": "vedic-age", "name_en": "Early & Later Vedic Period", "name_hi": "ऋग्वैदिक एवं उत्तर वैदिक काल", "subtopics": ["Vedas", "Sabha-Samiti", "Varna System"], "objectives": "Compare polity, society, and Vedic texts." }
+          ]
+        },
+        {
+          "id": "buddhism-jainism",
+          "name_en": "Buddhism, Jainism & Magadha",
+          "name_hi": "बौद्ध धर्म, जैन धर्म एवं मगध",
+          "topics": [
+            { "id": "buddhism-councils", "name_en": "Gautama Buddha & Buddhist Councils", "name_hi": "गौतम बुद्ध एवं बौद्ध संगीतियाँ", "subtopics": ["Four Councils", "Tripitaka", "Teachings"], "objectives": "Track all 4 councils, patrons, and venues." },
+            { "id": "jainism-maurya", "name_en": "Jainism, Mauryan & Gupta Empires", "name_hi": "जैन धर्म, मौर्य एवं गुप्त साम्राज्य", "subtopics": ["Mahavira", "Ashokan Edicts", "Golden Age"], "objectives": "Master Ashoka’s edicts and Gupta culture." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medieval-history",
+      "name_en": "Medieval History",
+      "name_hi": "मध्यकालीन इतिहास",
+      "batch": 1,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "delhi-sultanate",
+          "name_en": "Delhi Sultanate",
+          "name_hi": "दिल्ली सल्तनत",
+          "topics": [
+            { "id": "sultanate-reforms", "name_en": "Dynasties, Market & Military Reforms", "name_hi": "राजवंश, बाज़ार एवं सैन्य सुधार", "subtopics": ["Slave", "Khilji", "Tughlaq", "Lodi"], "objectives": "Compare Alauddin Khilji and Muhammad bin Tughlaq." }
+          ]
+        },
+        {
+          "id": "mughal-bhakti",
+          "name_en": "Mughal Empire, Bhakti & Sufi Movements",
+          "name_hi": "मुग़ल साम्राज्य, भक्ति एवं सूफ़ी आंदोलन",
+          "topics": [
+            { "id": "mughal-rulers", "name_en": "Major Mughals & Mansabdari", "name_hi": "प्रमुख मुग़ल शासक एवं मनसबदारी", "subtopics": ["Babur to Aurangzeb", "Akbar Reforms", "Architecture"], "objectives": "Track battles, land revenue, and monuments." },
+            { "id": "bhakti-sufi", "name_en": "Bhakti Saints & Sufi Orders", "name_hi": "भक्ति संत एवं सूफ़ी सिलसिले", "subtopics": ["Kabir", "Nanak", "Tulsidas", "Chishti"], "objectives": "Match saints to philosophies and texts." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modern-history",
+      "name_en": "Modern History",
+      "name_hi": "आधुनिक इतिहास",
+      "batch": 1,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "british-expansion",
+          "name_en": "British Expansion & Revolt of 1857",
+          "name_hi": "ब्रिटिश विस्तार एवं 1857 का विद्रोह",
+          "topics": [
+            { "id": "plassey-buxar", "name_en": "Battles of Plassey & Buxar", "name_hi": "प्लासी एवं बक्सर का युद्ध", "subtopics": ["1757", "1764", "Treaty of Allahabad"], "objectives": "Understand colonial consolidation in Bengal/Bihar." },
+            { "id": "revolt-1857", "name_en": "Revolt of 1857 Leaders & Impact", "name_hi": "1857 का विद्रोह: नेता एवं परिणाम", "subtopics": ["Kunwar Singh", "Centres", "Act of 1858"], "objectives": "Match revolt centres and leaders accurately." }
+          ]
+        },
+        {
+          "id": "reforms-governors",
+          "name_en": "Socio-Religious Reforms & Viceroys",
+          "name_hi": "सामाजिक-धार्मिक सुधार एवं वायसराय",
+          "topics": [
+            { "id": "reform-movements", "name_en": "Brahmo, Arya & Satyashodhak Samaj", "name_hi": "ब्राह्म, आर्य एवं सत्यशोधक समाज", "subtopics": ["Raja Ram Mohan Roy", "Dayananda", "Phule"], "objectives": "Identify founders, years, and core reforms." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indian-national-movement",
+      "name_en": "Indian National Movement",
+      "name_hi": "भारतीय राष्ट्रीय आंदोलन",
+      "batch": 2,
+      "importance": "very_high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "freedom-struggle",
+          "name_en": "Freedom Struggle (1885–1947)",
+          "name_hi": "स्वतंत्रता संग्राम (1885–1947)",
+          "topics": [
+            { "id": "champaran-satyagraha-1917", "name_en": "Champaran Satyagraha 1917", "name_hi": "चंपारण सत्याग्रह 1917", "subtopics": ["Tinkathia System", "Raj Kumar Shukla", "Champaran Agrarian Act 1918"], "objectives": "Pilot production lesson covering Gandhi’s first Satyagraha in India.", "is_pilot": true },
+            { "id": "ncm-cdm-qim", "name_en": "Non-Cooperation, Civil Disobedience & Quit India", "name_hi": "असहयोग, सविनय अवज्ञा एवं भारत छोड़ो आंदोलन", "subtopics": ["Dandi March", "1930–34", "August 1942"], "objectives": "Master exact dates, slogans, and outcomes." },
+            { "id": "inc-sessions-acts", "name_en": "Key INC Sessions & Constitutional Acts", "name_hi": "प्रमुख कांग्रेस अधिवेशन एवं अधिनियम", "subtopics": ["Lahore 1929", "1919 & 1935 Acts", "Cabinet Mission"], "objectives": "Recall presidents, venues, and resolutions." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indian-geography",
+      "name_en": "Indian Geography",
+      "name_hi": "भारतीय भूगोल",
+      "batch": 1,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "phys-geo-india",
+          "name_en": "Physiography, Rivers & Passes",
+          "name_hi": "भौतिक स्वरूप, नदियाँ एवं दर्रे",
+          "topics": [
+            { "id": "himalaya-passes", "name_en": "Mountain Ranges & Passes", "name_hi": "पर्वत श्रृंखलाएँ एवं दर्रे", "subtopics": ["Zoji La", "Nathu La", "Western Ghats"], "objectives": "Locate strategic passes and peaks." },
+            { "id": "drainage-systems", "name_en": "Himalayan & Peninsular Rivers", "name_hi": "हिमालयी एवं प्रायद्वीपीय नदियाँ", "subtopics": ["Ganga", "Indus", "Godavari", "Narmada"], "objectives": "Differentiate east- vs west-flowing rivers." }
+          ]
+        },
+        {
+          "id": "climate-soils-parks",
+          "name_en": "Monsoon, Soils & Biodiversity",
+          "name_hi": "मानसून, मृदा एवं जैव विविधता",
+          "topics": [
+            { "id": "soils-national-parks", "name_en": "Indian Soils, Crops & National Parks", "name_hi": "मृदा, फसलें एवं राष्ट्रीय उद्यान", "subtopics": ["Alluvial", "Regur", "Kharif/Rabi", "Ramsar Sites"], "objectives": "Match major reserves and soil traits." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bihar-history",
+      "name_en": "Bihar History",
+      "name_hi": "बिहार इतिहास",
+      "batch": 1,
+      "importance": "very_high",
+      "is_official_heading": false,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "ancient-modern-bihar",
+          "name_en": "Magadha to Modern Bihar",
+          "name_hi": "मगध से आधुनिक बिहार तक",
+          "topics": [
+            { "id": "magadha-nalanda-pala", "name_en": "Magadha, Nalanda, Vikramashila & Palas", "name_hi": "मगध, नालंदा, विक्रमशिला एवं पाल वंश", "subtopics": ["Pataliputra", "Ashoka", "Dharmapala"], "objectives": "High-yield ancient Bihar heritage." },
+            { "id": "shershah-kunwarsingh", "name_en": "Sher Shah Suri & Veer Kunwar Singh", "name_hi": "शेरशाह सूरी एवं वीर कुंवर सिंह", "subtopics": ["Sasaram Tomb", "1857 in Bihar"], "objectives": "Understand Bihar’s medieval & revolt milestones." },
+            { "id": "bihar-formation-1912", "name_en": "Formation of Bihar (1912) & Freedom Role", "name_hi": "बिहार का गठन (1912) एवं स्वतंत्रता संग्राम", "subtopics": ["22 March 1912", "Bihar Provincial Congress"], "objectives": "Track statehood milestones." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bihar-geography",
+      "name_en": "Bihar Geography",
+      "name_hi": "बिहार भूगोल",
+      "batch": 1,
+      "importance": "very_high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "bihar-phys-rivers",
+          "name_en": "Boundaries, Rivers & Wildlife",
+          "name_hi": "सीमाएँ, नदियाँ एवं वन्यजीव",
+          "topics": [
+            { "id": "bihar-rivers-floods", "name_en": "Ganga, Kosi, Gandak, Son & Floods", "name_hi": "गंगा, कोसी, गंडक, सोन एवं बाढ़", "subtopics": ["Confluences", "Irrigation Projects"], "objectives": "Identify river entry points and tributaries." },
+            { "id": "bihar-districts-parks", "name_en": "38 Districts, Valmiki TR & Census 2011", "name_hi": "38 जिले, वाल्मीकि TR एवं जनगणना 2011", "subtopics": ["9 Divisions", "Kanwar Lake", "Literacy & Density"], "objectives": "Memorize key Bihar Census facts." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bihar-economy",
+      "name_en": "Bihar Economy",
+      "name_hi": "बिहार अर्थव्यवस्था",
+      "batch": 2,
+      "importance": "high",
+      "is_official_heading": false,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "bihar-agro-budget",
+          "name_en": "Agriculture, Schemes & Budget",
+          "name_hi": "कृषि, योजनाएँ एवं बजट",
+          "topics": [
+            { "id": "bihar-agro-gi", "name_en": "Agro-Climatic Zones, Makhana & GI Crops", "name_hi": "कृषि-जलवायु क्षेत्र, मखाना एवं GI उत्पाद", "subtopics": ["Shahi Litchi", "Jardalu Mango", "Katarni Rice"], "objectives": "Link GI products to districts." },
+            { "id": "bihar-saat-nischay", "name_en": "Bihar Budget Highlights & Welfare Schemes", "name_hi": "बिहार बजट एवं कल्याणकारी योजनाएँ", "subtopics": ["Saat Nischay", "Economic Survey"], "objectives": "Revise key flagship allocations." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bihar-culture",
+      "name_en": "Bihar Culture",
+      "name_hi": "बिहार कला एवं संस्कृति",
+      "batch": 1,
+      "importance": "medium",
+      "is_official_heading": false,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "bihar-art-festivals",
+          "name_en": "Paintings, Folk Arts & Festivals",
+          "name_hi": "चित्रकला, लोक कला एवं पर्व",
+          "topics": [
+            { "id": "madhubani-chhath", "name_en": "Madhubani Painting, Folk Dances & Chhath", "name_hi": "मधुबनी चित्रकला, लोक नृत्य एवं छठ पर्व", "subtopics": ["Manjusha Art", "Bidesia", "Sonepur Mela"], "objectives": "Distinguish regional art traditions of Bihar." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bihar-gk",
+      "name_en": "Bihar GK",
+      "name_hi": "बिहार सामान्य ज्ञान",
+      "batch": 5,
+      "importance": "high",
+      "is_official_heading": false,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "bihar-static-essentials",
+          "name_en": "State Symbols, Firsts & Personalities",
+          "name_hi": "राजकीय प्रतीक, प्रथम एवं प्रमुख व्यक्तित्व",
+          "topics": [
+            { "id": "bihar-symbols-firsts", "name_en": "State Symbols, Firsts & Universities", "name_hi": "प्रतीक, बिहार में प्रथम एवं संस्थान", "subtopics": ["State Bird/Tree", "Dr. Rajendra Prasad", "JP"], "objectives": "Rapid static recall for Prelims." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indian-polity",
+      "name_en": "Indian Polity",
+      "name_hi": "भारतीय राजव्यवस्था",
+      "batch": 2,
+      "importance": "very_high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "constitution-rights",
+          "name_en": "Preamble, Rights & Duties",
+          "name_hi": "प्रस्तावना, मौलिक अधिकार एवं कर्तव्य",
+          "topics": [
+            { "id": "fundamental-rights-writs", "name_en": "Articles 12–35 & Five Writs", "name_hi": "अनुच्छेद 12–35 एवं पाँच रिट", "subtopics": ["Art 14–32", "42nd/44th/86th Amendments"], "objectives": "Master core constitutional remedies." },
+            { "id": "dpsp-duties", "name_en": "DPSP & Fundamental Duties (Art 51A)", "name_hi": "नीति निदेशक तत्व एवं मौलिक कर्तव्य", "subtopics": ["Part IV", "Swaran Singh Committee"], "objectives": "Differentiate enforceable vs non-enforceable rights." }
+          ]
+        },
+        {
+          "id": "union-local-govt",
+          "name_en": "Parliament, Executive & Panchayati Raj",
+          "name_hi": "संसद, कार्यपालिका एवं पंचायती राज",
+          "topics": [
+            { "id": "parliament-bodies", "name_en": "President, Parliament & Constitutional Bodies", "name_hi": "राष्ट्रपति, संसद एवं संवैधानिक निकाय", "subtopics": ["EC Art 324", "CAG Art 148", "FC Art 280"], "objectives": "Memorize key articles & appointments." },
+            { "id": "panchayati-raj-73", "name_en": "73rd & 74th Amendments", "name_hi": "73वाँ एवं 74वाँ संविधान संशोधन", "subtopics": ["Part IX", "11th & 12th Schedules"], "objectives": "High-frequency Bihar SI topic." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indian-economy",
+      "name_en": "Indian Economy",
+      "name_hi": "भारतीय अर्थव्यवस्था",
+      "batch": 2,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "macro-rbi-budget",
+          "name_en": "National Income, RBI & Planning",
+          "name_hi": "राष्ट्रीय आय, आरबीआई एवं नियोजन",
+          "topics": [
+            { "id": "gdp-inflation-rbi", "name_en": "GDP, Inflation & RBI Monetary Tools", "name_hi": "GDP, मुद्रास्फीति एवं आरबीआई नीति", "subtopics": ["Repo", "CRR", "SLR", "MPC"], "objectives": "Understand inflation-control mechanisms." },
+            { "id": "fyp-niti-budget", "name_en": "Five-Year Plans, NITI Aayog & GST", "name_hi": "पंचवर्षीय योजनाएँ, नीति आयोग एवं GST", "subtopics": ["1951–2017 Plans", "Union Budget"], "objectives": "Track major economic reforms." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general-science",
+      "name_en": "General Science",
+      "name_hi": "सामान्य विज्ञान",
+      "batch": 3,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "sci-foundations",
+          "name_en": "Everyday Science & Technology",
+          "name_hi": "दैनिक विज्ञान एवं प्रौद्योगिकी",
+          "topics": [
+            { "id": "sci-inventions-space", "name_en": "SI Units, Inventions & ISRO Missions", "name_hi": "SI मात्रक, आविष्कार एवं इसरो मिशन", "subtopics": ["Chandrayaan", "Aditya-L1", "SpaDeX"], "objectives": "Link core science to national space milestones." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "name_en": "Physics",
+      "name_hi": "भौतिक विज्ञान",
+      "batch": 3,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "phy-core",
+          "name_en": "Mechanics, Optics & Electricity",
+          "name_hi": "यांत्रिकी, प्रकाशिकी एवं विद्युत",
+          "topics": [
+            { "id": "phy-motion-work", "name_en": "Laws of Motion, Work, Energy & Power", "name_hi": "गति के नियम, कार्य, ऊर्जा एवं शक्ति", "subtopics": ["Newton’s Laws", "Units", "Sound"], "objectives": "Solve direct conceptual questions." },
+            { "id": "phy-optics-elec", "name_en": "Light, Mirrors/Lenses & Ohm’s Law", "name_hi": "प्रकाश, दर्पण/लेंस एवं ओम का नियम", "subtopics": ["Concave/Convex", "Resistance", "Magnetism"], "objectives": "Frequently tested in BPSSC SI." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name_en": "Chemistry",
+      "name_hi": "रसायन विज्ञान",
+      "batch": 3,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "chem-core",
+          "name_en": "Atoms, Acids/Bases & Alloys",
+          "name_hi": "परमाणु, अम्ल/क्षार एवं मिश्रधातु",
+          "topics": [
+            { "id": "chem-acids-ph", "name_en": "Acids, Bases, Salts & pH Scale", "name_hi": "अम्ल, क्षार, लवण एवं pH मान", "subtopics": ["Natural Acids", "Baking/Washing Soda"], "objectives": "Memorize chemical formulas & uses." },
+            { "id": "chem-metals-periodic", "name_en": "Periodic Table, Metals & Alloys", "name_hi": "आवर्त सारणी, धातुएँ एवं मिश्रधातु", "subtopics": ["Brass", "Bronze", "Solder", "Ores"], "objectives": "Match alloys to constituent elements." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "name_en": "Biology",
+      "name_hi": "जीव विज्ञान",
+      "batch": 3,
+      "importance": "very_high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "bio-core",
+          "name_en": "Cell, Human Body & Nutrition",
+          "name_hi": "कोशिका, मानव शरीर एवं पोषण",
+          "topics": [
+            { "id": "bio-vitamins-diseases", "name_en": "Vitamins, Deficiency Diseases & Blood Groups", "name_hi": "विटामिन, रोग एवं रक्त समूह", "subtopics": ["Vitamins A–K", "ABO System", "Vaccines"], "objectives": "Highest-yield biology chapter." },
+            { "id": "bio-cell-systems", "name_en": "Cell Organelles & Organ Systems", "name_hi": "कोशिकांग एवं मानव तंत्र", "subtopics": ["Mitochondria", "Digestive", "Circulatory"], "objectives": "Identify key organs and hormones." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general-studies",
+      "name_en": "General Studies",
+      "name_hi": "सामान्य अध्ययन (एकीकृत)",
+      "batch": 5,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "both",
+      "chapters": [
+        {
+          "id": "gs-environment-civics",
+          "name_en": "Environment, Ecology & Civics",
+          "name_hi": "पर्यावरण, पारिस्थितिकी एवं नागरिक शास्त्र",
+          "topics": [
+            { "id": "gs-ecology-climate", "name_en": "Biodiversity, Climate Agreements & Ramsar Sites", "name_hi": "जैव विविधता, जलवायु समझौते एवं रामसर स्थल", "subtopics": ["Paris Agreement", "COP", "National Parks"], "objectives": "Integrated GS revision for Prelims & Mains." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics",
+      "name_en": "Mathematics",
+      "name_hi": "गणित",
+      "batch": 4,
+      "importance": "very_high",
+      "is_official_heading": true,
+      "stage": "mains_gs",
+      "chapters": [
+        {
+          "id": "math-arithmetic",
+          "name_en": "Core Arithmetic (Mains Paper-II)",
+          "name_hi": "अंकगणित (मुख्य पेपर-II)",
+          "topics": [
+            { "id": "math-pct-profit-ratio", "name_en": "Percentage, Ratio, Profit/Loss & Average", "name_hi": "प्रतिशत, अनुपात, लाभ-हानि एवं औसत", "subtopics": ["Shortcuts", "Word Problems"], "objectives": "High-accuracy merit builder." },
+            { "id": "math-si-ci-tsd", "name_en": "SI/CI, Time-Work & Speed-Distance", "name_hi": "साधारण/चक्रवृद्धि ब्याज, समय-कार्य एवं चाल", "subtopics": ["Trains", "Boats", "Pipes"], "objectives": "Solve Mains Paper-II aptitude swiftly." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logical-reasoning",
+      "name_en": "Logical Reasoning",
+      "name_hi": "तार्किक योग्यता",
+      "batch": 4,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "mains_gs",
+      "chapters": [
+        {
+          "id": "rsn-analytical",
+          "name_en": "Deduction & Analytical Reasoning",
+          "name_hi": "तार्किक एवं विश्लेषणात्मक प्रश्न",
+          "topics": [
+            { "id": "rsn-syllogism-blood", "name_en": "Syllogism, Blood Relations & Direction Sense", "name_hi": "न्याय निगमन, रक्त संबंध एवं दिशा ज्ञान", "subtopics": ["Venn Diagrams", "Ranking"], "objectives": "Build zero-error logic techniques." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mental-ability",
+      "name_en": "Mental Ability",
+      "name_hi": "मानसिक योग्यता",
+      "batch": 4,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "mains_gs",
+      "chapters": [
+        {
+          "id": "ma-patterns",
+          "name_en": "Series, Coding & Non-Verbal Puzzles",
+          "name_hi": "श्रृंखला, कोडिंग एवं पहेलियाँ",
+          "topics": [
+            { "id": "ma-series-coding", "name_en": "Number/Alphabet Series, Coding & Calendar/Clock", "name_hi": "संख्या/वर्ण श्रृंखला, कोडिंग एवं कैलेंडर/घड़ी", "subtopics": ["Odd One Out", "Analogy"], "objectives": "Score 90%+ quickly in Mains Paper-II." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general-hindi",
+      "name_en": "General Hindi",
+      "name_hi": "सामान्य हिंदी (पेपर-I)",
+      "batch": 5,
+      "importance": "very_high",
+      "is_official_heading": true,
+      "stage": "mains_hindi",
+      "chapters": [
+        {
+          "id": "hindi-vyakaran",
+          "name_en": "Hindi Grammar & Usage (Qualifying 30%)",
+          "name_hi": "हिंदी व्याकरण एवं प्रयोग (अर्हक 30%)",
+          "topics": [
+            { "id": "hindi-sandhi-samas", "name_en": "Sandhi, Samas, Upsarg & Pratyay", "name_hi": "संधि, समास, उपसर्ग एवं प्रत्यय", "subtopics": ["Swar/Vyanjan/Visarg", "6 Samas Types"], "objectives": "Clear qualifying Paper-I comfortably." },
+            { "id": "hindi-vocab-idioms", "name_en": "Vilom, Paryayvachi, Muhavare & Shuddhi", "name_hi": "विलोम, पर्यायवाची, मुहावरे एवं वाक्य शुद्धि", "subtopics": ["One-word Substitutions", "Comprehension"], "objectives": "Boost speed and accuracy in Hindi MCQs." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general-knowledge",
+      "name_en": "General Knowledge",
+      "name_hi": "सामान्य ज्ञान (स्टैटिक)",
+      "batch": 5,
+      "importance": "high",
+      "is_official_heading": true,
+      "stage": "prelims",
+      "chapters": [
+        {
+          "id": "gk-static",
+          "name_en": "Core Static GK",
+          "name_hi": "प्रमुख स्टैटिक सामान्य ज्ञान",
+          "topics": [
+            { "id": "gk-days-books-awards", "name_en": "Important Days, Books, Awards & Organizations", "name_hi": "दिवस, पुस्तकें, पुरस्कार एवं संगठन", "subtopics": ["UN Agencies", "UNESCO Sites", "Sports Cups"], "objectives": "Fast scoring static facts." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "current-affairs",
+      "name_en": "Current Affairs",
+      "name_hi": "समसामयिकी",
+      "batch": 5,
+      "importance": "very_high",
+      "is_official_heading": true,
+      "stage": "prelims",
+      "chapters": [
+        {
+          "id": "ca-annual",
+          "name_en": "National, International & Bihar Current Affairs",
+          "name_hi": "राष्ट्रीय, अंतर्राष्ट्रीय एवं बिहार समसामयिकी",
+          "topics": [
+            { "id": "ca-schemes-summits", "name_en": "Schemes, Appointments, Defence & Summits", "name_hi": "योजनाएँ, नियुक्तियाँ, रक्षा एवं सम्मेलन", "subtopics": ["Union Budget", "Sports Honours", "Reports/Indexes"], "objectives": "Revise the 12 months preceding exam date." }
+          ]
+        }
+      ]
+    }
+  ]
+}
