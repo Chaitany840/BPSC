@@ -6,6 +6,9 @@ import Topic from '../models/Topic.js';
 
 const router = Router();
 
+// Express 5 req.query is read-only; coerce to plain strings to prevent NoSQL operator injection
+const asSafeString = (v) => (typeof v === 'string' ? v.trim().slice(0, 100) : '');
+
 router.get('/subjects', async (_req, res, next) => {
   try {
     const subjects = await Subject.find().sort({ order: 1, 'title.en': 1 });
@@ -17,7 +20,8 @@ router.get('/subjects', async (_req, res, next) => {
 
 router.get('/sections', async (req, res, next) => {
   try {
-    const filter = req.query.subjectSlug ? { subjectSlug: req.query.subjectSlug } : {};
+    const subjectSlug = asSafeString(req.query.subjectSlug);
+    const filter = subjectSlug ? { subjectSlug } : {};
     const sections = await Section.find(filter).sort({ order: 1 });
     res.json({ sections });
   } catch (err) {
@@ -28,8 +32,10 @@ router.get('/sections', async (req, res, next) => {
 router.get('/chapters', async (req, res, next) => {
   try {
     const filter = {};
-    if (req.query.subjectSlug) filter.subjectSlug = req.query.subjectSlug;
-    if (req.query.sectionSlug) filter.sectionSlug = req.query.sectionSlug;
+    const subjectSlug = asSafeString(req.query.subjectSlug);
+    const sectionSlug = asSafeString(req.query.sectionSlug);
+    if (subjectSlug) filter.subjectSlug = subjectSlug;
+    if (sectionSlug) filter.sectionSlug = sectionSlug;
     const chapters = await Chapter.find(filter).sort({ order: 1 });
     res.json({ chapters });
   } catch (err) {
@@ -40,9 +46,12 @@ router.get('/chapters', async (req, res, next) => {
 router.get('/topics', async (req, res, next) => {
   try {
     const filter = {};
-    if (req.query.subjectSlug) filter.subjectSlug = req.query.subjectSlug;
-    if (req.query.sectionSlug) filter.sectionSlug = req.query.sectionSlug;
-    if (req.query.chapterSlug) filter.chapterSlug = req.query.chapterSlug;
+    const subjectSlug = asSafeString(req.query.subjectSlug);
+    const sectionSlug = asSafeString(req.query.sectionSlug);
+    const chapterSlug = asSafeString(req.query.chapterSlug);
+    if (subjectSlug) filter.subjectSlug = subjectSlug;
+    if (sectionSlug) filter.sectionSlug = sectionSlug;
+    if (chapterSlug) filter.chapterSlug = chapterSlug;
     const topics = await Topic.find(filter).sort({ order: 1 });
     res.json({ topics });
   } catch (err) {

@@ -185,7 +185,7 @@ export const PYQPage: React.FC = () => {
                 <a
                   href={paper.officialPortalUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E3A6E] hover:underline dark:text-blue-300"
                 >
                   bpsc.bihar.gov.in

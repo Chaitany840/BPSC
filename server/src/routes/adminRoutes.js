@@ -164,31 +164,57 @@ router.delete('/questions/:id', async (req, res, next) => {
 });
 
 /* Bulk CSV Upload with row-level Zod validation & duplicate resilience */
+const BLOCKED_CSV_COLS = new Set(['__proto__', 'constructor', 'prototype']);
+const ALLOWED_CSV_COLS = new Set([
+  'questionCode',
+  'subjectId',
+  'sectionId',
+  'chapterId',
+  'topicId',
+  'difficulty',
+  'questionType',
+  'category',
+  'question_en',
+  'question_hi',
+  'optA_en',
+  'optA_hi',
+  'optB_en',
+  'optB_hi',
+  'optC_en',
+  'optC_hi',
+  'optD_en',
+  'optD_hi',
+  'correctOption',
+  'explanation_en',
+  'explanation_hi',
+  'sourceRef',
+]);
+
 const csvRowSchema = z.object({
-  questionCode: z.string().trim().min(2),
-  subjectId: z.string().trim().min(1),
-  sectionId: z.string().trim().min(1),
-  chapterId: z.string().trim().min(1),
-  topicId: z.string().trim().min(1),
+  questionCode: z.string().trim().min(2).max(60),
+  subjectId: z.string().trim().min(1).max(80),
+  sectionId: z.string().trim().min(1).max(80),
+  chapterId: z.string().trim().min(1).max(80),
+  topicId: z.string().trim().min(1).max(80),
   difficulty: z.enum(['beginner', 'intermediate', 'advanced']).default('intermediate'),
   questionType: z
     .enum(['single_choice', 'statement', 'assertion_reason', 'match_following', 'chronology'])
     .default('single_choice'),
   category: z.enum(['original', 'model', 'verified_pyq']).default('original'),
-  question_en: z.string().trim().min(1),
-  question_hi: z.string().trim().optional(),
-  optA_en: z.string().trim().min(1),
-  optA_hi: z.string().trim().optional(),
-  optB_en: z.string().trim().min(1),
-  optB_hi: z.string().trim().optional(),
-  optC_en: z.string().trim().min(1),
-  optC_hi: z.string().trim().optional(),
-  optD_en: z.string().trim().min(1),
-  optD_hi: z.string().trim().optional(),
+  question_en: z.string().trim().min(1).max(5000),
+  question_hi: z.string().trim().max(5000).optional(),
+  optA_en: z.string().trim().min(1).max(1000),
+  optA_hi: z.string().trim().max(1000).optional(),
+  optB_en: z.string().trim().min(1).max(1000),
+  optB_hi: z.string().trim().max(1000).optional(),
+  optC_en: z.string().trim().min(1).max(1000),
+  optC_hi: z.string().trim().max(1000).optional(),
+  optD_en: z.string().trim().min(1).max(1000),
+  optD_hi: z.string().trim().max(1000).optional(),
   correctOption: z.enum(['A', 'B', 'C', 'D']),
-  explanation_en: z.string().trim().min(1),
-  explanation_hi: z.string().trim().optional(),
-  sourceRef: z.string().trim().optional(),
+  explanation_en: z.string().trim().min(1).max(5000),
+  explanation_hi: z.string().trim().max(5000).optional(),
+  sourceRef: z.string().trim().max(300).optional(),
 });
 
 router.post('/questions/upload-csv', upload.single('file'), async (req, res, next) => {
@@ -197,9 +223,14 @@ router.post('/questions/upload-csv', upload.single('file'), async (req, res, nex
       return res.status(400).json({ error: 'Please attach a CSV file under field name "file".' });
     }
     const records = parse(req.file.buffer.toString('utf-8'), {
-      columns: true,
+      columns: (headers) =>
+        headers.map((h) => {
+          const clean = String(h).trim();
+          return BLOCKED_CSV_COLS.has(clean) || !ALLOWED_CSV_COLS.has(clean) ? false : clean;
+        }),
       skip_empty_lines: true,
       trim: true,
+      to: 1000,
     });
 
     const validDocs = [];
@@ -326,7 +357,21 @@ const pyqSchema = z.object({
   durationMinutes: z.number().int().min(1).max(240).default(120),
   negativeMarkingLabel: bilingualZ,
   negativeMarkValue: z.number().min(0).max(5).default(1 / 3),
-  officialPortalUrl: z.string().url().optional(),
+  officialPortalUrl: z
+    .string()
+    .url()
+    .refine(
+      (val) => {
+        try {
+          const u = new URL(val);
+          return u.protocol === 'https:' || u.protocol === 'http:';
+        } catch {
+          return false;
+        }
+      },
+      { message: 'officialPortalUrl must use https:// or http://' }
+    )
+    .optional(),
   verificationStatus: z.enum(['metadata_verified_questions_pending', 'verified']).optional(),
   notes: bilingualZ,
 });

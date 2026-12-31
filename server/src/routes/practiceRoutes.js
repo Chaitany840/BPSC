@@ -28,7 +28,7 @@ router.get('/questions', async (req, res, next) => {
     const topicId = asSafeString(req.query.topicId);
     const difficulty = asSafeString(req.query.difficulty);
     const category = asSafeString(req.query.category);
-    const search = asSafeString(req.query.search);
+    const search = asSafeString(req.query.search).slice(0, 100);
 
     if (subjectId) filter.subjectId = subjectId;
     if (sectionId) filter.sectionId = sectionId;
@@ -173,12 +173,34 @@ router.post('/progress', requireAuth, validateBody(progressSchema), async (req, 
   }
 });
 
-/* Test Results (validated against mass assignment) */
+/* Test Results (strictly validated + server-side answer/score verification) */
+const subjectScoreZ = z.object({
+  subjectId: z.string().trim().max(80),
+  total: z.number().int().min(0).max(300),
+  attempted: z.number().int().min(0).max(300),
+  correct: z.number().int().min(0).max(300),
+  incorrect: z.number().int().min(0).max(300),
+  unattempted: z.number().int().min(0).max(300),
+  marks: z.number().min(-500).max(3000),
+  maxMarks: z.number().min(0).max(3000),
+  accuracy: z.number().min(0).max(100),
+});
+
+const topicScoreZ = z.object({
+  topicId: z.string().trim().max(80),
+  subjectId: z.string().trim().max(80),
+  total: z.number().int().min(0).max(300),
+  correct: z.number().int().min(0).max(300),
+  incorrect: z.number().int().min(0).max(300),
+  unattempted: z.number().int().min(0).max(300),
+  accuracy: z.number().min(0).max(100),
+});
+
 const resultSchema = z.object({
-  mockTestId: z.string().optional(),
+  mockTestId: z.string().trim().max(64).optional(),
   type: z.enum(['mini', 'subject', 'full', 'advanced']),
   title: z.string().trim().min(1).max(200),
-  subjectId: z.string().optional(),
+  subjectId: z.string().trim().max(80).optional(),
   totalQuestions: z.number().int().min(1).max(300),
   attempted: z.number().int().min(0).max(300),
   correct: z.number().int().min(0).max(300),
@@ -189,10 +211,10 @@ const resultSchema = z.object({
   durationLimitSec: z.number().int().min(1).max(14400),
   timeTakenSec: z.number().int().min(1).max(14400),
   autoSubmitted: z.boolean().default(false),
-  questionCodes: z.array(z.string()).max(300).default([]),
-  responses: z.record(z.enum(['A', 'B', 'C', 'D'])).default({}),
-  subjectBreakdown: z.array(z.any()).default([]),
-  topicBreakdown: z.array(z.any()).default([]),
+  questionCodes: z.array(z.string().trim().max(60)).max(300).default([]),
+  responses: z.record(z.string().trim().max(60), z.enum(['A', 'B', 'C', 'D'])).default({}),
+  subjectBreakdown: z.array(subjectScoreZ).max(50).default([]),
+  topicBreakdown: z.array(topicScoreZ).max(150).default([]),
 });
 
 router.get('/results', requireAuth, async (req, res, next) => {
@@ -207,17 +229,52 @@ router.get('/results', requireAuth, async (req, res, next) => {
 router.post('/results', requireAuth, validateBody(resultSchema), async (req, res, next) => {
   try {
     const d = req.validatedBody;
-    // Server-side recomputation of score metrics so clients cannot tamper with scores
+    let verifiedCorrect = d.correct;
+    let verifiedIncorrect = d.incorrect;
+    let verifiedUnattempted = d.unattempted;
+
+    if (verifiedCorrect + verifiedIncorrect + verifiedUnattempted !== d.totalQuestions) {
+      return res.status(400).json({
+        error: 'Score counts must sum to totalQuestions.',
+      });
+    }
+
+    // Recompute authoritative scores from DB answers whenever all questionCodes exist in MongoDB
+    if (d.questionCodes.length === d.totalQuestions) {
+      const dbQuestions = await Question.find({
+        questionCode: { $in: d.questionCodes },
+      }).select('questionCode correctOption');
+      if (dbQuestions.length === d.questionCodes.length) {
+        const answerMap = new Map(dbQuestions.map((q) => [q.questionCode, q.correctOption]));
+        verifiedCorrect = 0;
+        verifiedIncorrect = 0;
+        verifiedUnattempted = 0;
+        for (const code of d.questionCodes) {
+          const picked = d.responses[code];
+          if (!picked) {
+            verifiedUnattempted += 1;
+          } else if (picked === answerMap.get(code)) {
+            verifiedCorrect += 1;
+          } else {
+            verifiedIncorrect += 1;
+          }
+        }
+      }
+    }
+
     const maxMarks = Math.round(d.totalQuestions * d.marksPerCorrect * 100) / 100;
-    const negativeDeducted = Math.round(d.incorrect * d.negativeMark * 100) / 100;
-    const totalMarks = Math.round((d.correct * d.marksPerCorrect - negativeDeducted) * 100) / 100;
+    const negativeDeducted = Math.round(verifiedIncorrect * d.negativeMark * 100) / 100;
+    const totalMarks = Math.round((verifiedCorrect * d.marksPerCorrect - negativeDeducted) * 100) / 100;
     const percentage = maxMarks > 0 ? Math.round((totalMarks / maxMarks) * 1000) / 10 : 0;
-    const attempted = d.correct + d.incorrect;
-    const accuracy = attempted > 0 ? Math.round((d.correct / attempted) * 100) : 0;
+    const attempted = verifiedCorrect + verifiedIncorrect;
+    const accuracy = attempted > 0 ? Math.round((verifiedCorrect / attempted) * 100) : 0;
 
     const saved = await TestResult.create({
       ...d,
       userId: req.user._id,
+      correct: verifiedCorrect,
+      incorrect: verifiedIncorrect,
+      unattempted: verifiedUnattempted,
       attempted,
       maxMarks,
       negativeDeducted,

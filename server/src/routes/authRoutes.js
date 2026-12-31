@@ -6,6 +6,7 @@ import User from '../models/User.js';
 import {
   getClearCookieOptions,
   getCookieOptions,
+  optionalAuth,
   requireAuth,
   signAuthToken,
 } from '../middleware/auth.js';
@@ -23,13 +24,13 @@ const registerSchema = z.object({
 
 const loginSchema = z.object({
   email: z.string().trim().email(),
-  password: z.string().min(1),
+  password: z.string().min(1).max(128),
 });
 
 const forgotSchema = z.object({ email: z.string().trim().email() });
 const resetSchema = z.object({
   email: z.string().trim().email(),
-  token: z.string().min(6),
+  token: z.string().min(6).max(128),
   newPassword: z.string().min(8).max(128),
 });
 
@@ -103,9 +104,17 @@ router.post('/login', validateBody(loginSchema), async (req, res, next) => {
   }
 });
 
-router.post('/logout', (_req, res) => {
-  res.clearCookie('pz_token', getClearCookieOptions());
-  res.json({ message: 'Logged out successfully.' });
+router.post('/logout', optionalAuth, async (req, res, next) => {
+  try {
+    // Invalidate all previously issued JWTs for this user server-side
+    if (req.user) {
+      await User.findByIdAndUpdate(req.user._id, { $inc: { tokenVersion: 1 } });
+    }
+    res.clearCookie('pz_token', getClearCookieOptions());
+    res.json({ message: 'Logged out successfully.' });
+  } catch (err) {
+    next(err);
+  }
 });
 
 router.get('/me', requireAuth, async (req, res) => {
@@ -127,20 +136,19 @@ router.patch('/profile', requireAuth, validateBody(profileUpdateSchema), async (
 
 router.post('/forgot-password', validateBody(forgotSchema), async (req, res, next) => {
   try {
+    const genericMsg =
+      'If an account matches that email, password reset instructions have been processed.';
     const user = await User.findOne({ email: req.validatedBody.email.toLowerCase() });
-    // Always return generic message to avoid user enumeration
     if (!user) {
-      return res.json({
-        message: 'If an account matches that email, a password reset token has been generated.',
-      });
+      return res.json({ message: genericMsg });
     }
-    const rawToken = crypto.randomBytes(20).toString('hex');
+    const rawToken = crypto.randomBytes(24).toString('hex');
     user.resetTokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
     user.resetTokenExpires = new Date(Date.now() + 30 * 60 * 1000);
     await user.save();
 
     res.json({
-      message: 'Password reset token generated (valid 30 minutes). Configure SMTP in production.',
+      message: genericMsg,
       ...(process.env.NODE_ENV !== 'production' ? { devResetToken: rawToken } : {}),
     });
   } catch (err) {
@@ -163,6 +171,7 @@ router.post('/reset-password', validateBody(resetSchema), async (req, res, next)
     }
 
     user.passwordHash = await bcrypt.hash(newPassword, 12);
+    user.tokenVersion = (user.tokenVersion ?? 0) + 1;
     user.resetTokenHash = undefined;
     user.resetTokenExpires = undefined;
     await user.save();

@@ -13,6 +13,22 @@ const seed = async () => {
   const studentEmail = process.env.SEED_STUDENT_EMAIL || 'aspirant@bpscprepzone.local';
   const studentPassword = process.env.SEED_STUDENT_PASSWORD || 'ChangeMe@Student123';
 
+  if (process.env.NODE_ENV === 'production') {
+    const placeholders = new Set(['ChangeMe@Admin123', 'ChangeMe@Student123']);
+    if (
+      !process.env.SEED_ADMIN_PASSWORD ||
+      !process.env.SEED_STUDENT_PASSWORD ||
+      placeholders.has(adminPassword) ||
+      placeholders.has(studentPassword) ||
+      adminPassword.length < 12 ||
+      studentPassword.length < 12
+    ) {
+      throw new Error(
+        'FATAL: Set strong non-default SEED_ADMIN_PASSWORD and SEED_STUDENT_PASSWORD (min 12 chars) in production.'
+      );
+    }
+  }
+
   await User.findOneAndUpdate(
     { email: adminEmail },
     {

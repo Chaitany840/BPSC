@@ -19,6 +19,7 @@ const userSchema = new mongoose.Schema(
     streakDays: { type: Number, default: 0, min: 0 },
     totalStudySeconds: { type: Number, default: 0, min: 0 },
     isActive: { type: Boolean, default: true },
+    tokenVersion: { type: Number, default: 0 },
     resetTokenHash: { type: String, select: false },
     resetTokenExpires: { type: Date, select: false },
     lastLoginAt: { type: Date },
