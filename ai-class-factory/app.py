@@ -69,23 +69,27 @@ def check_environment(cfg: FactoryConfig) -> int:
     return 0
 
 
-def run_pipeline(args: argparse.Namespace, cfg: FactoryConfig) -> int:
+def run_pipeline(args: argparse.Namespace, cfg: FactoryConfig, preloaded_script: dict | None = None, custom_out_dir: Path | None = None) -> int:
     cfg.ensure_dirs()
-    out_dir = cfg.exports_dir / args.lesson
+    out_dir = custom_out_dir if custom_out_dir is not None else (cfg.exports_dir / args.lesson)
     tmp_dir = out_dir / "_tmp"
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"[1/7] Generating script ({args.exam} • {args.lang})...")
-    script = generate_lesson_script(
-        exam_id=args.exam,
-        subject=args.subject,
-        chapter=args.chapter,
-        topic=args.topic,
-        language=args.lang,
-        api_key=cfg.gemini_api_key,
-        model=cfg.gemini_model,
-    )
+    if preloaded_script is not None:
+        print(f"[1/7] Using pre-generated script ({args.exam} • {args.lang})...")
+        script = preloaded_script
+    else:
+        print(f"[1/7] Generating script ({args.exam} • {args.lang})...")
+        script = generate_lesson_script(
+            exam_id=args.exam,
+            subject=args.subject,
+            chapter=args.chapter,
+            topic=args.topic,
+            language=args.lang,
+            api_key=cfg.gemini_api_key,
+            model=cfg.gemini_model,
+        )
     issues = validate_script(script)
     if issues:
         raise RuntimeError(f"Script validation failed: {issues}")
@@ -94,9 +98,12 @@ def run_pipeline(args: argparse.Namespace, cfg: FactoryConfig) -> int:
 
     print("[2/7] Generating Edge TTS narration (online service)...")
     narration = extract_full_narration(script)
-    raw_mp3 = tmp_dir / "narration.mp3"
-    generate_narration_mp3(narration, raw_mp3, language=args.lang, gender=args.voice_gender)
-    norm_m4a = tmp_dir / "narration.m4a"
+    raw_mp3 = out_dir / f"narration-{args.lang}.mp3"
+    if raw_mp3.exists() and raw_mp3.stat().st_size > 1000:
+        print(f"      [CACHE] Reusing existing {raw_mp3.name}")
+    else:
+        generate_narration_mp3(narration, raw_mp3, language=args.lang, gender=args.voice_gender)
+    norm_m4a = tmp_dir / f"narration-{args.lang}.m4a"
     normalize_audio(raw_mp3, norm_m4a, bitrate=cfg.audio_bitrate)
     duration = probe_duration_seconds(norm_m4a)
     print(f"      Narration duration: {duration:.1f}s")
@@ -109,21 +116,23 @@ def run_pipeline(args: argparse.Namespace, cfg: FactoryConfig) -> int:
         render_optional_3d_intro(script["title"], tmp_dir, cfg.blender_path)
 
     print("[4/7] Generating subtitles...")
-    srt_path = out_dir / f"{args.lesson}.srt"
-    vtt_path = out_dir / f"{args.lesson}.vtt"
-    if not args.skip_whisper and is_whisper_available():
-        res = transcribe_audio(raw_mp3, out_dir, language=args.lang, model_name=cfg.whisper_model)
+    srt_path = out_dir / f"subtitles-{args.lang}.srt"
+    vtt_path = out_dir / f"subtitles-{args.lang}.vtt"
+    if validate_subtitle_file(vtt_path) and srt_path.exists() and srt_path.stat().st_size > 0:
+        print(f"      [CACHE] Reusing existing {srt_path.name} & {vtt_path.name}")
+    elif not args.skip_whisper and is_whisper_available():
+        res = transcribe_audio(raw_mp3, tmp_dir / "whisper_out", language=args.lang, model_name=cfg.whisper_model)
         if res["srt"].exists():
-            res["srt"].replace(srt_path)
+            shutil.move(str(res["srt"]), str(srt_path))
         if res["vtt"].exists():
-            res["vtt"].replace(vtt_path)
+            shutil.move(str(res["vtt"]), str(vtt_path))
     else:
         generate_simple_vtt(narration, duration, vtt_path)
     if not validate_subtitle_file(vtt_path):
         generate_simple_vtt(narration, duration, vtt_path)
 
     print("[5/7] Composing 720p MP4 & 480p mobile MP4 with FFmpeg...")
-    video_720 = out_dir / f"{args.lesson}_720p.mp4"
+    video_720 = out_dir / f"video-{args.lang}-720p.mp4"
     compose_lesson_video(
         slides=slides,
         audio_path=norm_m4a,
@@ -133,15 +142,17 @@ def run_pipeline(args: argparse.Namespace, cfg: FactoryConfig) -> int:
         crf=cfg.ffmpeg_crf,
         subtitle_srt=srt_path if srt_path.exists() else None,
     )
-    video_480 = out_dir / f"{args.lesson}_480p.mp4"
+    video_480 = out_dir / f"video-{args.lang}-480p.mp4"
     transcode_mp4(video_720, video_480, height=480, preset=cfg.ffmpeg_preset, crf=28)
 
     if not validate_rendered_video(video_720):
         raise RuntimeError("Rendered 720p video failed integrity validation.")
 
     print("[6/7] Generating thumbnail & study notes PDF...")
-    thumb = extract_thumbnail(video_720, out_dir / "thumbnail.jpg", at_sec=1.0)
-    notes_file = export_notes_pdf(script, out_dir / "notes.pdf")
+    thumb = extract_thumbnail(video_720, out_dir / f"thumbnail-{args.lang}.jpg", at_sec=1.0)
+    notes_file = out_dir / f"notes-{args.lang}.pdf"
+    if not notes_file.exists():
+        notes_file = export_notes_pdf(script, notes_file)
 
     # Enforce approval gate: NEVER auto-publish without --approve-upload
     manifest = {
@@ -150,9 +161,11 @@ def run_pipeline(args: argparse.Namespace, cfg: FactoryConfig) -> int:
         "language": args.lang,
         "status": "awaiting_approval",
         "duration_sec": round(duration, 1),
+        "narration_mp3": str(raw_mp3.name),
         "video_720p": str(video_720.name),
         "video_480p": str(video_480.name),
         "thumbnail": str(thumb.name),
+        "subtitle_srt": str(srt_path.name) if srt_path.exists() else None,
         "subtitle_vtt": str(vtt_path.name),
         "notes": str(notes_file.name),
     }
@@ -170,7 +183,7 @@ def run_pipeline(args: argparse.Namespace, cfg: FactoryConfig) -> int:
     else:
         print("[7/7] Saved locally with status='awaiting_approval'. Review before passing --approve-upload.")
 
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out_dir / f"manifest-{args.lang}.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     shutil.rmtree(tmp_dir, ignore_errors=True)
     print(f"Done! Output folder: {out_dir}")
     return 0

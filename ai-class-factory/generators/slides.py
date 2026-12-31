@@ -37,9 +37,25 @@ def render_slides(script: Dict[str, Any], out_dir: Path, width: int = 1280, heig
     img = Image.new("RGB", (width, height), "#2E1065")
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, width, 16], fill="#F59E0B")
-    d.text((70, 210), script.get("exam_id", "BIHAR_DAROGA"), fill="#DDD6FE", font=sub_font)
-    d.text((70, 270), str(script.get("title", "Lesson"))[:56], fill="#FFFFFF", font=title_font)
-    d.text((70, 360), f"{script.get('subject', '')} • {script.get('chapter', '')}"[:70], fill="#C4B5FD", font=sub_font)
+    d.text((70, 190), script.get("exam_id", "BIHAR_DAROGA"), fill="#DDD6FE", font=sub_font)
+    title_words = str(script.get("title", "Lesson")).split()
+    t_lines: List[str] = []
+    t_cur = ""
+    for tw in title_words:
+        trial = f"{t_cur} {tw}".strip()
+        if d.textlength(trial, font=title_font) <= (width - 140):
+            t_cur = trial
+        else:
+            if t_cur:
+                t_lines.append(t_cur)
+            t_cur = tw
+    if t_cur:
+        t_lines.append(t_cur)
+    ty = 250
+    for tl in t_lines[:2]:
+        d.text((70, ty), tl, fill="#FFFFFF", font=title_font)
+        ty += 58
+    d.text((70, ty + 22), f"{script.get('subject', '')} • {script.get('chapter', '')}"[:70], fill="#C4B5FD", font=sub_font)
     d.text((70, height - 80), "BPSC PrepZone • Bihar Daroga Academy", fill="#A78BFA", font=sub_font)
     img.save(intro_path)
     slides.append(intro_path)
@@ -49,12 +65,30 @@ def render_slides(script: Dict[str, Any], out_dir: Path, width: int = 1280, heig
         img = Image.new("RGB", (width, height), "#F8FAFC")
         d = ImageDraw.Draw(img)
         d.rectangle([0, 0, width, 108], fill="#4C1D95")
-        d.text((60, 32), str(sec.get("heading", f"Section {i}"))[:58], fill="#FFFFFF", font=head_font)
-        y = 165
+        d.text((60, 32), str(sec.get("heading", f"Section {i}"))[:60], fill="#FFFFFF", font=head_font)
+        y = 155
         for b in sec.get("bullets", [])[:6]:
+            # Word-wrap cleanly instead of hard clipping Devanagari / English text
+            words = str(b).split()
+            lines: List[str] = []
+            cur = ""
+            for w in words:
+                trial = f"{cur} {w}".strip()
+                if d.textlength(trial, font=body_font) <= (width - 170):
+                    cur = trial
+                else:
+                    if cur:
+                        lines.append(cur)
+                    cur = w
+            if cur:
+                lines.append(cur)
+            if y > height - 100:
+                break
             d.ellipse([64, y + 10, 78, y + 24], fill="#7C3AED")
-            d.text((96, y), str(b)[:76], fill="#0F172A", font=body_font)
-            y += 68
+            for li, ln in enumerate(lines[:2]):
+                d.text((96, y), ln, fill="#0F172A", font=body_font)
+                y += 40
+            y += 28
         d.text((60, height - 55), str(script.get("topic", "")), fill="#64748B", font=_load_font(20))
         img.save(p)
         slides.append(p)

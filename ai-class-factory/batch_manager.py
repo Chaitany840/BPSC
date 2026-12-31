@@ -143,16 +143,21 @@ def main() -> int:
         print(f"\n=== [{idx}/{len(selected)}] {job['subject_name']} → {job['topic_name']} ===")
         try:
             for lg in langs:
-                script = generate_lesson_script(
-                    exam_id="BIHAR_DAROGA",
-                    subject=job["subject_name"],
-                    chapter=job["chapter_name"],
-                    topic=job["topic_name"],
-                    language=lg,
-                    api_key=cfg.gemini_api_key,
-                    model=cfg.gemini_model,
-                )
-                (out_dir / f"script-{lg}.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+                script_file = out_dir / f"script-{lg}.json"
+                if script_file.exists() and script_file.stat().st_size > 200:
+                    print(f"      [CACHE] Reusing existing {script_file.name}")
+                    script = json.loads(script_file.read_text(encoding="utf-8"))
+                else:
+                    script = generate_lesson_script(
+                        exam_id="BIHAR_DAROGA",
+                        subject=job["subject_name"],
+                        chapter=job["chapter_name"],
+                        topic=job["topic_name"],
+                        language=lg,
+                        api_key=cfg.gemini_api_key,
+                        model=cfg.gemini_model,
+                    )
+                    script_file.write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
                 if not args.videos_only:
                     generate_study_pdfs(script, out_dir, lang=lg)
                 if not args.notes_only:
@@ -168,7 +173,7 @@ def main() -> int:
                         blender=False,
                         approve_upload=False,
                     )
-                    run_single_video(ns, cfg)
+                    run_single_video(ns, cfg, preloaded_script=script, custom_out_dir=out_dir)
 
             state["jobs"][job["key"]] = {
                 "status": "awaiting_review",

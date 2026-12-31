@@ -80,12 +80,12 @@ def generate_lesson_script(
             "source_engine": "offline_template",
         }
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": build_prompt(exam_id, subject, chapter, topic, language)}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3},
     }
-    resp = requests.post(url, json=payload, timeout=60)
+    resp = requests.post(url, headers={"x-goog-api-key": api_key}, json=payload, timeout=90)
     resp.raise_for_status()
     data = resp.json()
     text = data["candidates"][0]["content"]["parts"][0]["text"]

@@ -31,19 +31,31 @@ def compose_lesson_video(
     lines.append(f"file '{last}'")
     concat_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    # All -i inputs MUST come before output encoding options in FFmpeg
     cmd = [
         ffmpeg, "-y",
         "-f", "concat", "-safe", "0", "-i", str(concat_file),
         "-i", str(audio_path),
+    ]
+    has_subs = bool(subtitle_srt and subtitle_srt.exists() and subtitle_srt.stat().st_size > 0)
+    if has_subs:
+        cmd.extend(["-i", str(subtitle_srt)])
+
+    cmd.extend([
+        "-map", "0:v:0",
+        "-map", "1:a:0",
+    ])
+    if has_subs:
+        cmd.extend(["-map", "2:s:0", "-c:s", "mov_text"])
+
+    cmd.extend([
         "-r", str(fps),
         "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
         "-pix_fmt", "yuv420p", "-movflags", "+faststart",
         "-c:a", "aac", "-b:a", "128k",
         "-shortest",
-    ]
-    if subtitle_srt and subtitle_srt.exists():
-        cmd.extend(["-i", str(subtitle_srt), "-c:s", "mov_text"])
-    cmd.append(str(out_mp4))
+        str(out_mp4),
+    ])
     subprocess.run(cmd, check=True)
     concat_file.unlink(missing_ok=True)
     return out_mp4
