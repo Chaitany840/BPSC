@@ -83,13 +83,30 @@ def generate_lesson_script(
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": build_prompt(exam_id, subject, chapter, topic, language)}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3},
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.25},
     }
-    resp = requests.post(url, headers={"x-goog-api-key": api_key}, json=payload, timeout=90)
-    resp.raise_for_status()
-    data = resp.json()
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    parsed = json.loads(text)
-    parsed["needs_admin_review"] = True  # Enforce editorial review before publishing
-    parsed["source_engine"] = model
-    return parsed
+    import re
+    import time
+
+    last_err = None
+    for attempt in range(3):
+        try:
+            resp = requests.post(url, headers={"x-goog-api-key": api_key}, json=payload, timeout=120)
+            if resp.status_code in (429, 500, 502, 503, 504):
+                last_err = RuntimeError(f"HTTP {resp.status_code}: {resp.text[:160]}")
+                time.sleep(3 * (attempt + 1))
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            # Clean occasional markdown fences or trailing commas from Gemini JSON output
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+            text = re.sub(r",\s*([}\]])", r"\1", text)
+            parsed = json.loads(text)
+            parsed["needs_admin_review"] = True  # Enforce editorial review before publishing
+            parsed["source_engine"] = model
+            return parsed
+        except (json.JSONDecodeError, requests.RequestException, KeyError, IndexError) as exc:
+            last_err = exc
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"Gemini script generation failed after 3 attempts: {last_err}")
