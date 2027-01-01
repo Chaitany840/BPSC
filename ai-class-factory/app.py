@@ -201,7 +201,11 @@ def main() -> int:
     parser.add_argument("--voice-gender", default="male", choices=["male", "female"])
     parser.add_argument("--skip-whisper", action="store_true", help="Use fast timed VTT draft instead of Whisper")
     parser.add_argument("--blender", action="store_true", help="Render optional 3D intro scene with Blender")
-    parser.add_argument("--blender-3d-lesson", action="store_true", help="Render full 6-scene 3D animated Champaran Satyagraha 1917 lesson")
+    parser.add_argument("--blender-3d-lesson", action="store_true", help="Render full 6-scene Cinematic 3D Champaran Satyagraha 1917 lesson")
+    parser.add_argument("--preset", default="cinematic_history", help="3D Visual Quality preset ID")
+    parser.add_argument("--settings-json", help="Path to custom 3D render_settings.json exported from Admin Panel")
+    parser.add_argument("--scene", type=int, help="Regenerate a single 3D scene (1..6)")
+    parser.add_argument("--preview", action="store_true", help="Fast low-res 3D preview render")
     parser.add_argument("--subject-3d", choices=["geography", "physics", "chemistry", "biology", "mathematics", "reasoning"], help="Render a reusable subject-specific 3D clip with Blender")
     parser.add_argument("--approve-upload", action="store_true", help="Explicit admin approval to upload to Cloudflare R2")
     args = parser.parse_args()
@@ -211,7 +215,14 @@ def main() -> int:
         return check_environment(cfg)
     if args.blender_3d_lesson:
         import subprocess
-        return subprocess.call([sys.executable, str(BASE_DIR / "render_champaran_3d.py")])
+        cmd = [sys.executable, str(BASE_DIR / "render_champaran_3d.py"), "--preset", args.preset]
+        if args.settings_json:
+            cmd.extend(["--settings-json", args.settings_json])
+        if args.scene:
+            cmd.extend(["--scene", str(args.scene)])
+        if args.preview:
+            cmd.append("--preview")
+        return subprocess.call(cmd)
     if args.subject_3d:
         out = cfg.exports_dir / "subject_3d"
         clip = render_subject_3d_clip(args.subject_3d, args.topic, out, cfg.blender_path)

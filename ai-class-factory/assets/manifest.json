@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "license_policy": "Only original, CC0, CC-BY (attributed), or commercially licensed assets. Never commit unverified copyrighted models.",
+  "categories": [
+    "characters",
+    "historical_personalities",
+    "clothing",
+    "buildings",
+    "furniture",
+    "trees",
+    "plants",
+    "vehicles",
+    "historical_objects",
+    "maps",
+    "educational_objects",
+    "classroom_environments"
+  ],
+  "entries": {
+    "acharya_ai_teacher": {
+      "category": "characters",
+      "source": "internal_procedural_blender_rig",
+      "license": "Original \u2014 BPSC PrepZone",
+      "rigged": true,
+      "shape_keys": [
+        "Basis",
+        "JawOpen",
+        "Smile",
+        "Blink",
+        "BrowRaise"
+      ],
+      "external_override": "characters/acharya_ai.blend"
+    },
+    "mahatma_gandhi_stylized": {
+      "category": "historical_personalities",
+      "source": "internal_procedural_blender_rig",
+      "license": "Original \u2014 Respectful Educational Reconstruction",
+      "rigged": true,
+      "shape_keys": [
+        "Basis",
+        "Smile",
+        "Blink"
+      ],
+      "external_override": "historical_personalities/gandhi.blend"
+    },
+    "champaran_mud_hut": {
+      "category": "buildings",
+      "source": "internal_procedural_pbr",
+      "license": "Original \u2014 BPSC PrepZone",
+      "external_override": "buildings/bihar_hut.blend"
+    },
+    "indigo_planter_bungalow": {
+      "category": "buildings",
+      "source": "internal_procedural_pbr",
+      "license": "Original \u2014 BPSC PrepZone",
+      "external_override": "buildings/colonial_bungalow.blend"
+    },
+    "neem_tree_cluster": {
+      "category": "trees",
+      "source": "internal_procedural_pbr",
+      "license": "Original \u2014 BPSC PrepZone",
+      "external_override": "trees/neem_tree.blend"
+    },
+    "indigo_plant_bush": {
+      "category": "plants",
+      "source": "internal_procedural_pbr",
+      "license": "Original \u2014 BPSC PrepZone",
+      "external_override": "plants/indigo_bush.blend"
+    },
+    "wooden_bullock_cart": {
+      "category": "vehicles",
+      "source": "internal_procedural_pbr",
+      "license": "Original \u2014 BPSC PrepZone",
+      "external_override": "vehicles/bullock_cart.blend"
+    }
+  }
+}
