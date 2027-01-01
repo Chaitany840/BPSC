@@ -3,6 +3,7 @@ import {
   DarogaAttempt,
   DarogaMockResult,
   DarogaUserState,
+  LessonProgressEntry,
   PhysicalLogEntry,
 } from '@/types/daroga';
 import { toLocalDateKey, todayKey, yesterdayKey } from '@/utils/format';
@@ -18,6 +19,7 @@ const defaultDarogaState: DarogaUserState = {
   bookmarkedIds: [],
   completedLessonIds: [],
   completedTopicIds: [],
+  lessonProgress: {},
   physicalGender: 'male',
   physicalCategory: 'gen_bc',
   physicalLogs: [],
@@ -28,7 +30,12 @@ const hydrateDarogaState = (): DarogaUserState => {
   try {
     const raw = localStorage.getItem(DAROGA_STATE_KEY);
     if (!raw) return defaultDarogaState;
-    return { ...defaultDarogaState, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    return {
+      ...defaultDarogaState,
+      ...parsed,
+      lessonProgress: parsed.lessonProgress ?? {},
+    };
   } catch {
     return defaultDarogaState;
   }
@@ -41,6 +48,7 @@ interface DarogaContextValue {
   toggleBookmark: (questionId: string) => void;
   toggleLessonComplete: (lessonId: string) => void;
   toggleTopicComplete: (topicId: string) => void;
+  saveLessonProgress: (lessonId: string, entry: Omit<LessonProgressEntry, 'lastWatchedAt' | 'maxWatchedSec'>) => void;
   setDailyTarget: (target: number) => void;
   setPhysicalProfile: (gender: 'male' | 'female', category: 'gen_bc' | 'ebc' | 'sc_st') => void;
   addPhysicalLog: (entry: Omit<PhysicalLogEntry, 'id'>) => void;
@@ -128,6 +136,31 @@ export const DarogaProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }));
   }, []);
 
+  const saveLessonProgress = useCallback(
+    (lessonId: string, entry: Omit<LessonProgressEntry, 'lastWatchedAt' | 'maxWatchedSec'>) => {
+      setState((prev) => {
+        const existing = prev.lessonProgress[lessonId];
+        return {
+          ...prev,
+          lessonProgress: {
+            ...prev.lessonProgress,
+            [lessonId]: {
+              lastPositionSec: Math.max(0, Math.floor(entry.lastPositionSec)),
+              maxWatchedSec: Math.max(
+                existing?.maxWatchedSec ?? 0,
+                Math.floor(entry.lastPositionSec)
+              ),
+              durationSec: Math.max(0, Math.floor(entry.durationSec)),
+              language: entry.language,
+              lastWatchedAt: new Date().toISOString(),
+            },
+          },
+        };
+      });
+    },
+    []
+  );
+
   const setDailyTarget = useCallback((dailyTarget: number) => {
     setState((prev) => ({ ...prev, dailyTarget }));
   }, []);
@@ -176,6 +209,7 @@ export const DarogaProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         toggleBookmark,
         toggleLessonComplete,
         toggleTopicComplete,
+        saveLessonProgress,
         setDailyTarget,
         setPhysicalProfile,
         addPhysicalLog,

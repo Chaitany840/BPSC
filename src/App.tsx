@@ -40,6 +40,7 @@ const DarogaPYQPage = lazy(() => import('@/pages/daroga/DarogaPYQPage').then((m)
 const DarogaMockTestsPage = lazy(() => import('@/pages/daroga/DarogaMockTestsPage').then((m) => ({ default: m.DarogaMockTestsPage })));
 const DarogaPhysicalPage = lazy(() => import('@/pages/daroga/DarogaPhysicalPage').then((m) => ({ default: m.DarogaPhysicalPage })));
 const DarogaAnalyticsPage = lazy(() => import('@/pages/daroga/DarogaAnalyticsPage').then((m) => ({ default: m.DarogaAnalyticsPage })));
+const DarogaBookmarksPage = lazy(() => import('@/pages/daroga/DarogaBookmarksPage').then((m) => ({ default: m.DarogaBookmarksPage })));
 
 const PageFallback: React.FC = () => (
   <div className="pz-card mx-auto my-8 max-w-md p-8 text-center text-sm font-medium text-slate-500">
@@ -113,6 +114,8 @@ export const App: React.FC = () => {
                   <Route path="/daroga/pyq" element={<DarogaPYQPage />} />
                   <Route path="/daroga/mock-tests" element={<DarogaMockTestsPage />} />
                   <Route path="/daroga/physical" element={<DarogaPhysicalPage />} />
+                  <Route path="/daroga/physical-preparation" element={<DarogaPhysicalPage />} />
+                  <Route path="/daroga/bookmarks" element={<DarogaBookmarksPage />} />
                   <Route path="/daroga/analytics" element={<DarogaAnalyticsPage />} />
 
                   <Route path="*" element={<Navigate to="/" replace />} />

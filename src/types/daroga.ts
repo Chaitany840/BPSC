@@ -108,6 +108,13 @@ export type LessonStatus =
   | 'published'
   | 'failed';
 
+export interface DarogaLessonScene {
+  id: string;
+  label: BilingualText;
+  startSec: number;
+  kind: 'classroom' | 'map' | 'village' | 'indigo' | 'gandhi' | 'timeline' | 'recap';
+}
+
 export interface DarogaLesson {
   id: string;
   examId: 'BIHAR_DAROGA';
@@ -119,14 +126,40 @@ export interface DarogaLesson {
   language: 'en' | 'hi';
   durationLabel: string;
   status: LessonStatus;
-  /** Real Cloudflare R2 HTTPS URL when rendered & approved */
+  /** True when rendered via Blender 3D teacher & historical reconstruction engine */
+  is3D?: boolean;
+  scenes?: DarogaLessonScene[];
+  /** Real Cloudflare R2 HTTPS URLs (or local dev review URLs) */
   videoUrl480p?: string;
   videoUrl720p?: string;
+  videoUrlHi720p?: string;
+  videoUrlHi480p?: string;
+  videoUrlEn720p?: string;
+  videoUrlEn480p?: string;
   thumbnailUrl?: string;
+  thumbnailHiUrl?: string;
+  thumbnailEnUrl?: string;
   subtitleVttUrl?: string;
+  subtitleVttHiUrl?: string;
+  subtitleVttEnUrl?: string;
   notesPdfUrl?: string;
+  notesPdfHiUrl?: string;
+  notesPdfEnUrl?: string;
+  revisionPdfHiUrl?: string;
+  revisionPdfEnUrl?: string;
+  sourceRef?: string;
+  verificationStatus?: 'awaiting_admin_review' | 'verified' | 'ai_draft';
+  generatedAt?: string;
   keyPoints: BilingualText[];
   needsAdminRender: boolean;
+}
+
+export interface LessonProgressEntry {
+  lastPositionSec: number;
+  maxWatchedSec: number;
+  durationSec: number;
+  language: 'hi' | 'en';
+  lastWatchedAt: string;
 }
 
 export interface PhysicalLogEntry {
@@ -149,6 +182,7 @@ export interface DarogaUserState {
   bookmarkedIds: string[];
   completedLessonIds: string[];
   completedTopicIds: string[];
+  lessonProgress: Record<string, LessonProgressEntry>;
   physicalGender: 'male' | 'female';
   physicalCategory: 'gen_bc' | 'ebc' | 'sc_st';
   physicalLogs: PhysicalLogEntry[];

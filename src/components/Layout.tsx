@@ -124,6 +124,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     { to: '/daroga/practice', icon: Target, label: { en: 'MCQ Practice', hi: 'MCQ अभ्यास' } },
     { to: '/daroga/pyq', icon: FileText, label: { en: 'Daroga PYQs', hi: 'दरोगा PYQ' } },
     { to: '/daroga/mock-tests', icon: FileCheck2, label: { en: 'Mock Tests (+2/-0.2)', hi: 'मॉक टेस्ट (+2/-0.2)' } },
+    { to: '/daroga/bookmarks', icon: Bookmark, label: { en: 'Bookmarks & Revision', hi: 'बुकमार्क व रिवीज़न' } },
     { to: '/daroga/physical', icon: Activity, label: { en: 'Physical (PST/PET)', hi: 'शारीरिक (PST/PET)' } },
     { to: '/daroga/analytics', icon: BarChart3, label: { en: 'Daroga Analytics', hi: 'प्रदर्शन विश्लेषण' } },
     { to: '/profile', icon: User, label: { en: 'My Profile', hi: 'मेरी प्रोफ़ाइल' } },

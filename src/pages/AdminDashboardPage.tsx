@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { api } from '@/services/api';
 import { SUBJECTS } from '@/data/syllabus';
+import { DAROGA_LESSONS } from '@/data/daroga/lessons';
 import { useAuth } from '@/context/AuthContext';
 
 interface AdminStats {
@@ -31,8 +32,9 @@ const inputCls =
 export const AdminDashboardPage: React.FC = () => {
   const { user: currentUser } = useAuth();
   const [tab, setTab] = useState<
-    'overview' | 'questions' | 'manage' | 'csv' | 'syllabus' | 'users' | 'reports' | 'mocks'
+    'overview' | 'questions' | 'manage' | 'csv' | 'syllabus' | 'users' | 'reports' | 'mocks' | 'lessons'
   >('overview');
+  const [dbLessons, setDbLessons] = useState<any[]>([]);
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [users, setUsers] = useState<any[]>([]);
   const [reports, setReports] = useState<any[]>([]);
@@ -91,6 +93,10 @@ export const AdminDashboardPage: React.FC = () => {
       setUsers(uRes.data.users || []);
       setReports(rRes.data.reports || []);
       setDbQuestions(qRes.data.questions || []);
+      api
+        .get('/ai/lessons?examId=BIHAR_DAROGA')
+        .then((lRes) => setDbLessons(lRes.data?.lessons || []))
+        .catch(() => setDbLessons([]));
     } catch (err: any) {
       setFeedback({ type: 'err', text: err?.response?.data?.error || 'Failed to load admin data.' });
     }
@@ -331,6 +337,7 @@ export const AdminDashboardPage: React.FC = () => {
             ['csv', 'CSV Upload'],
             ['syllabus', 'Add Subject'],
             ['mocks', 'Mock Tests'],
+            ['lessons', `AI 3D Lessons (${DAROGA_LESSONS.length})`],
             ['users', `Users (${users.length})`],
             ['reports', `Reports (${reports.filter((r) => r.status === 'open').length})`],
           ] as const
@@ -621,6 +628,79 @@ export const AdminDashboardPage: React.FC = () => {
               })}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {tab === 'lessons' && (
+        <div className="space-y-4">
+          <div className="pz-card p-5">
+            <h2 className="text-base font-extrabold text-[#0F2547] dark:text-white">
+              Bihar Daroga AI Classroom & Blender 3D Lesson Approval
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              All AI-generated 3D classes & PDFs remain gated at <strong>awaiting_approval</strong> until an authorized administrator previews and approves them. Heavy Blender 3D rendering runs locally on your workstation (never on Vercel serverless functions).
+            </p>
+            <div className="mt-3 rounded-xl bg-slate-900 p-3 font-mono text-[11px] text-emerald-300">
+              python ai-class-factory/app.py --blender-3d-lesson --lesson champaran-satyagraha-1917 --lang hi
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {(dbLessons.length > 0 ? dbLessons : DAROGA_LESSONS).map((les: any) => {
+              const id = les._id || les.id;
+              const title = typeof les.title === 'object' ? les.title.en : les.title;
+              const status = les.status || 'awaiting_approval';
+              const isDbRecord = Boolean(les._id);
+              return (
+                <div key={id} className="pz-card flex flex-wrap items-center justify-between gap-3 p-4">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-bold text-[#0F2547] dark:text-white">{title}</span>
+                      {les.is3D && (
+                        <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-extrabold text-violet-700">
+                          BLENDER 3D
+                        </span>
+                      )}
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${status === 'published' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}`}>
+                        {status.replace(/_/g, ' ')}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-xs text-slate-500">
+                      ID: {id} • Exam: BIHAR_DAROGA • Source: {les.sourceRef || 'BPSSC Syllabus Reference'}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {les.notesPdfHiUrl && (
+                      <a href={les.notesPdfHiUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-slate-200">
+                        PDF (HI)
+                      </a>
+                    )}
+                    {isDbRecord && status !== 'published' ? (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await api.patch(`/ai/lessons/${id}/approve`, { status: 'published' });
+                            setFeedback({ type: 'ok', text: `Lesson ${title} approved & published.` });
+                            loadData();
+                          } catch (err: any) {
+                            setFeedback({ type: 'err', text: err?.response?.data?.error || 'Lesson approval failed.' });
+                          }
+                        }}
+                        className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                      >
+                        Approve & Publish
+                      </button>
+                    ) : (
+                      <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                        Review in /daroga/classroom
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 

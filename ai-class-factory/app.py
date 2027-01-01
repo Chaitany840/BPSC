@@ -47,7 +47,7 @@ validate_subtitle_file = _whisper_sub.validate_subtitle_file
 from ffmpeg.audio_processor import normalize_audio, probe_duration_seconds
 from ffmpeg.video_composer import compose_lesson_video
 from ffmpeg.video_encoder import extract_thumbnail, transcode_mp4
-from blender.render_manager import find_blender, render_optional_3d_intro
+from blender.render_manager import find_blender, render_optional_3d_intro, render_subject_3d_clip
 from storage.r2_uploader import upload_asset_to_r2
 from validators.lesson_validator import validate_rendered_video, validate_script
 
@@ -201,12 +201,22 @@ def main() -> int:
     parser.add_argument("--voice-gender", default="male", choices=["male", "female"])
     parser.add_argument("--skip-whisper", action="store_true", help="Use fast timed VTT draft instead of Whisper")
     parser.add_argument("--blender", action="store_true", help="Render optional 3D intro scene with Blender")
+    parser.add_argument("--blender-3d-lesson", action="store_true", help="Render full 6-scene 3D animated Champaran Satyagraha 1917 lesson")
+    parser.add_argument("--subject-3d", choices=["geography", "physics", "chemistry", "biology", "mathematics", "reasoning"], help="Render a reusable subject-specific 3D clip with Blender")
     parser.add_argument("--approve-upload", action="store_true", help="Explicit admin approval to upload to Cloudflare R2")
     args = parser.parse_args()
 
     cfg = FactoryConfig()
     if args.check_env:
         return check_environment(cfg)
+    if args.blender_3d_lesson:
+        import subprocess
+        return subprocess.call([sys.executable, str(BASE_DIR / "render_champaran_3d.py")])
+    if args.subject_3d:
+        out = cfg.exports_dir / "subject_3d"
+        clip = render_subject_3d_clip(args.subject_3d, args.topic, out, cfg.blender_path)
+        print(f"Subject 3D clip rendered: {clip}")
+        return 0 if clip else 1
     return run_pipeline(args, cfg)
 
 

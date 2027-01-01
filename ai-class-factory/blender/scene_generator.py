@@ -27,6 +27,7 @@ bpy.ops.object.light_add(type='SUN', location=(4, -4, 6))
 bpy.ops.object.camera_add(location=(0, -7.5, 0.5), rotation=(1.52, 0, 0))
 scene.camera = bpy.context.object
 
+scene.render.image_settings.media_type = 'VIDEO'
 scene.render.image_settings.file_format = 'FFMPEG'
 scene.render.ffmpeg.format = 'MPEG4'
 scene.render.ffmpeg.codec = 'H264'
