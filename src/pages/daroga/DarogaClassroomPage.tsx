@@ -46,6 +46,8 @@ export const DarogaClassroomPage: React.FC = () => {
 
   const [tab, setTab] = useState<'videos' | 'teacher'>('videos');
   const [selectedLessonId, setSelectedLessonId] = useState<string>(DAROGA_LESSONS[0].id);
+  const [catalogSearch, setCatalogSearch] = useState<string>('');
+  const [catalogSubject, setCatalogSubject] = useState<string>('all');
   const [videoLang, setVideoLang] = useState<'hi' | 'en'>(lang);
   const [quality, setQuality] = useState<'720p' | '480p'>('720p');
   const [speed, setSpeed] = useState<number>(1);
@@ -530,32 +532,57 @@ export const DarogaClassroomPage: React.FC = () => {
             </div>
           </div>
 
-          <aside className="pz-card h-fit space-y-2 p-4">
-            <div className="mb-2 text-xs font-extrabold uppercase tracking-wider text-slate-500">Lesson Catalog ({DAROGA_LESSONS.length})</div>
-            {DAROGA_LESSONS.map((l) => {
-              const done = state.completedLessonIds.includes(l.id);
-              const prog = state.lessonProgress[l.id];
-              return (
-                <button
-                  key={l.id}
-                  type="button"
-                  onClick={() => setSelectedLessonId(l.id)}
-                  className={`w-full rounded-xl border p-3 text-left transition ${selectedLessonId === l.id ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/40' : 'border-slate-200 hover:border-violet-300 dark:border-slate-800'}`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-xs font-bold text-[#0F2547] dark:text-white">{l.title[lang]}</span>
-                    {done && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />}
-                  </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-                    {l.is3D && <span className="rounded bg-violet-100 px-1.5 py-0.5 text-[9px] font-bold text-violet-700 dark:bg-violet-950/60 dark:text-violet-300">3D</span>}
-                    <span>{l.durationLabel}</span>
-                    {prog && prog.lastPositionSec > 2 && !done && (
-                      <span className="text-sky-600">• {formatSec(prog.lastPositionSec)}</span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
+          <aside className="pz-card flex max-h-[760px] flex-col gap-2.5 p-4">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              Lesson Catalog ({DAROGA_LESSONS.length} Classes)
+            </div>
+            <input
+              value={catalogSearch}
+              onChange={(e) => setCatalogSearch(e.target.value)}
+              placeholder={lang === 'hi' ? 'पाठ खोजें...' : 'Search lessons...'}
+              className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-violet-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            />
+            <select
+              value={catalogSubject}
+              onChange={(e) => setCatalogSubject(e.target.value)}
+              className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            >
+              <option value="all">{lang === 'hi' ? 'सभी विषय' : 'All Subjects'}</option>
+              {DAROGA_SYLLABUS.map((s) => (
+                <option key={s.id} value={s.id}>{s.shortTitle[lang]}</option>
+              ))}
+            </select>
+            <div className="space-y-2 overflow-y-auto pr-1">
+              {DAROGA_LESSONS.filter((l) => {
+                if (catalogSubject !== 'all' && l.subjectId !== catalogSubject) return false;
+                if (!catalogSearch.trim()) return true;
+                const q = catalogSearch.toLowerCase();
+                return l.title.en.toLowerCase().includes(q) || l.title.hi.toLowerCase().includes(q);
+              }).map((l) => {
+                const done = state.completedLessonIds.includes(l.id);
+                const prog = state.lessonProgress[l.id];
+                return (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => setSelectedLessonId(l.id)}
+                    className={`w-full rounded-xl border p-3 text-left transition ${selectedLessonId === l.id ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/40' : 'border-slate-200 hover:border-violet-300 dark:border-slate-800'}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-xs font-bold text-[#0F2547] dark:text-white">{l.title[lang]}</span>
+                      {done && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />}
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                      {l.is3D && <span className="rounded bg-violet-100 px-1.5 py-0.5 text-[9px] font-bold text-violet-700 dark:bg-violet-950/60 dark:text-violet-300">3D</span>}
+                      <span>{l.durationLabel}</span>
+                      {prog && prog.lastPositionSec > 2 && !done && (
+                        <span className="text-sky-600">• {formatSec(prog.lastPositionSec)}</span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </aside>
         </div>
       ) : (
