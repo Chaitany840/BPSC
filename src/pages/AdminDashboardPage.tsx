@@ -16,6 +16,7 @@ import { api } from '@/services/api';
 import { SUBJECTS } from '@/data/syllabus';
 import { DAROGA_LESSONS } from '@/data/daroga/lessons';
 import { VisualQualityPanel } from '@/components/admin/VisualQualityPanel';
+import { VideoProductionWorkspace } from '@/components/admin/VideoProductionWorkspace';
 import { useAuth } from '@/context/AuthContext';
 
 interface AdminStats {
@@ -634,6 +635,7 @@ export const AdminDashboardPage: React.FC = () => {
 
       {tab === 'lessons' && (
         <div className="space-y-5">
+          <VideoProductionWorkspace />
           <VisualQualityPanel />
           <div className="pz-card p-5">
             <h2 className="text-base font-extrabold text-[#0F2547] dark:text-white">
