@@ -9,6 +9,12 @@ from typing import Any, Dict, List
 
 
 VISUAL_STYLES: Dict[str, Dict[str, Any]] = {
+    "editorial_collage": {
+        "label": "Editorial Collage Motion Graphics (Higgsfield Style)",
+        "engine": "higgsfield_cli + svg_cairo_opencv_25d + ffmpeg",
+        "best_for": ["history", "polity", "economy", "current-affairs", "explainers"],
+        "description": "Warm cream paper with subtle fiber grain, monochrome halftone cutouts, torn paper edges, single saffron/crimson accent color, soft drop shadows, and staggered handcrafted motion.",
+    },
     "cinematic_historical_documentary": {
         "label": "Cinematic Historical Documentary (2.5D)",
         "engine": "svg_cairo_opencv_25d + manim + ffmpeg",
@@ -131,9 +137,21 @@ class ProductionSpec:
 
 
 def check_external_i2v_status() -> Dict[str, Any]:
-    """Honest check of optional external Image-to-Video providers (never fakes connectivity)."""
+    """Honest check of optional external Image-to-Video / Higgsfield providers (never fakes connectivity)."""
+    import shutil
     kling_key = os.getenv("KLING_API_KEY", "").strip()
+    hf_bin = shutil.which("higgsfield")
     return {
+        "higgsfield_cli": {
+            "installed": bool(hf_bin),
+            "binary": hf_bin or "",
+            "skills_dir": str(Path.home() / ".gemini" / "config" / "skills"),
+            "note": (
+                "Higgsfield CLI installed. Run `higgsfield auth login` and `higgsfield workspace set <id>` before paid cloud generation."
+                if hf_bin
+                else "Higgsfield CLI not found on PATH. Install with `npm install -g @higgsfield/cli`."
+            ),
+        },
         "kling_ai": {
             "configured": bool(kling_key),
             "status": "key_present_untested" if kling_key else "not_configured",
@@ -143,5 +161,5 @@ def check_external_i2v_status() -> Dict[str, Any]:
                 else "No KLING_API_KEY set. Using local layered 2.5D SVG/CairoSVG/OpenCV + Manim + Blender engine (manual illustration imports also supported)."
             ),
             "manual_import_dir": "ai-class-factory/assets/documentary_layers/",
-        }
+        },
     }

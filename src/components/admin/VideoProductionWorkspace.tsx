@@ -38,6 +38,7 @@ const DEFAULT_CFG: StudioConfig = {
 };
 
 const VISUAL_STYLES: [string, string][] = [
+  ['editorial_collage', 'Editorial Collage Motion Graphics (Higgsfield Style)'],
   ['cinematic_historical_documentary', 'Cinematic Historical Documentary (2.5D Default for History)'],
   ['semi_realistic_2_5d', 'Semi-Realistic 2.5D Animation'],
   ['painterly_historical', 'Painterly Historical Animation'],
@@ -130,8 +131,8 @@ export const VideoProductionWorkspace: React.FC = () => {
             Layered 2.5D Historical Documentary (SVG + CairoSVG + OpenCV) + Manim 0.22.1 + Edge TTS + Whisper + FFmpeg + Blender 5.3.1
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-[10px] font-bold text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-          Kling AI I2V: Not Configured (Local 2.5D + Manual Import Active)
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
+          Higgsfield CLI v1.2.5 + 9 Skills Installed (Workspace Auth Pending)
         </span>
       </div>
 
