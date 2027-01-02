@@ -38,6 +38,7 @@ def run_universal_qc(
     mp4_map: Dict[str, Path],
     expected_res: tuple[int, int],
     required_files: List[str],
+    report_name: str = "qc_report_universal.json",
 ) -> Dict[str, Any]:
     issues: List[str] = []
     frame_checks = {}
@@ -80,7 +81,7 @@ def run_universal_qc(
         "video_checks": video_checks,
         "deliverables": deliverables,
     }
-    (out_dir / "qc_report_universal.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    (out_dir / report_name).write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
 
 

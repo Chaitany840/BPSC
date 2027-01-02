@@ -18,6 +18,7 @@ from universal_factory.stages import (
     get_champaran_verified_research,
 )
 from universal_factory.motion_graphics_25d import render_25d_scene_mp4
+from universal_factory.editorial_collage import render_editorial_collage_scene_mp4
 from universal_factory.manim_scenes import render_manim_champaran_timeline
 from universal_factory.audio_mixer import assemble_documentary_mp4
 from universal_factory.qc_universal import run_universal_qc, write_attribution_doc
@@ -60,7 +61,8 @@ def main() -> int:
     )
     w, h = spec.resolution()
     out_dir = CHAMPARAN_DIR
-    work_dir = out_dir / "_universal_doc"
+    is_editorial = args.style == "editorial_collage"
+    work_dir = out_dir / ("_editorial_collage" if is_editorial else "_universal_doc")
     scenes_dir = work_dir / "scenes"
     previews_dir = work_dir / "previews"
     scenes_dir.mkdir(parents=True, exist_ok=True)
@@ -93,7 +95,7 @@ def main() -> int:
         scene_nums = [int(args.stage.split(":")[1])]
 
     manim_mp4 = scenes_dir / "scene_08_manim.mp4"
-    if 8 in scene_nums and not manim_mp4.exists():
+    if not is_editorial and 8 in scene_nums and not manim_mp4.exists():
         print("[Manim 0.22.1] Rendering Scene 8 animated vector timeline (1916 -> 1918)...")
         render_manim_champaran_timeline(manim_mp4, quality="l" if args.quality == "480p" else "m")
         # Save Scene 8 preview frame via OpenCV
@@ -107,20 +109,25 @@ def main() -> int:
         cap.release()
 
     mp4_map = {}
+    tag = "editorial" if is_editorial else "doc"
     for lg in langs:
-        print(f"\n=== Producing {lg.upper()} Cinematic Documentary ({w}x{h}, {args.fps}fps) ===")
+        mode_lbl = "Editorial Collage (FREE Local)" if is_editorial else "Cinematic Documentary"
+        print(f"\n=== Producing {lg.upper()} {mode_lbl} ({w}x{h}, {args.fps}fps) ===")
         lang_clips = []
         for s in storyboard:
             sn = s["scene_number"]
             if sn not in scene_nums:
                 continue
-            if sn == 8 and manim_mp4.exists():
+            if not is_editorial and sn == 8 and manim_mp4.exists():
                 lang_clips.append(manim_mp4)
                 continue
             clip_p = scenes_dir / f"scene_{sn:02d}_{lg}.mp4"
             prev_p = previews_dir / f"scene_{sn:02d}_{lg}.png"
             if args.reuse_scenes and clip_p.exists() and clip_p.stat().st_size > 1000:
                 print(f"  [cache] Scene {sn:02d}/10 ({lg}): reusing {clip_p.name}")
+            elif is_editorial:
+                print(f"  [Editorial] Scene {sn:02d}/10 ({lg}): {s['scene_title']}...")
+                render_editorial_collage_scene_mp4(s, clip_p, duration_sec=4.0, fps=args.fps, width=w, height=h, lang=lg, preview_png=prev_p)
             else:
                 print(f"  [2.5D] Scene {sn:02d}/10 ({lg}): {s['scene_title']}...")
                 render_25d_scene_mp4(s, clip_p, duration_sec=4.0, fps=args.fps, width=w, height=h, lang=lg, preview_png=prev_p)
@@ -132,7 +139,7 @@ def main() -> int:
         # PHASE 5 & 6: Audio Mix (Edge TTS + Ambient Documentary Pad) + Subtitles + Final MP4
         narr_mp3 = out_dir / f"narration-{lg}.mp3"
         srt_p = out_dir / f"subtitles-{lg}.srt"
-        out_name = f"preview-doc-{lg}.mp4" if args.preview else f"video-{lg}-doc-{args.quality}.mp4"
+        out_name = f"preview-{tag}-{lg}.mp4" if args.preview else f"video-{lg}-{tag}-{args.quality}.mp4"
         out_mp4 = out_dir / out_name
         print(f"  [FFmpeg] Assembling {out_name} (ambient_music={spec.include_ambient_music})...")
         assemble_documentary_mp4(
@@ -145,7 +152,7 @@ def main() -> int:
             fps=args.fps,
             include_ambient=spec.include_ambient_music,
         )
-        mp4_map[f"{lg}_doc_{args.quality}"] = out_mp4
+        mp4_map[f"{lg}_{tag}_{args.quality}"] = out_mp4
 
     # PHASE 7: Attribution + Automated QC
     write_attribution_doc(out_dir)
@@ -167,7 +174,14 @@ def main() -> int:
             "subtitles-en.vtt",
             "ATTRIBUTION_AND_APPROACH.md",
         ]
-        qc = run_universal_qc(out_dir, previews_dir, mp4_map, (w, h), required)
+        qc = run_universal_qc(
+            out_dir,
+            previews_dir,
+            mp4_map,
+            (w, h),
+            required,
+            report_name="qc_report_editorial.json" if is_editorial else "qc_report_universal.json",
+        )
         print(f"\n=== UNIVERSAL QC: passed={qc['passed']}, scenes_inspected={qc['scenes_inspected']}, issues={len(qc['issues'])} ===")
         if qc["issues"]:
             print("Issues:", qc["issues"])

@@ -85,6 +85,7 @@ export const VideoProductionWorkspace: React.FC = () => {
   });
   const [copiedCmd, setCopiedCmd] = useState<string>('');
   const [previewLang, setPreviewLang] = useState<'hi' | 'en'>('hi');
+  const [previewEdition, setPreviewEdition] = useState<'editorial' | 'doc'>('editorial');
 
   useEffect(() => {
     try {
@@ -132,7 +133,7 @@ export const VideoProductionWorkspace: React.FC = () => {
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
-          Higgsfield CLI v1.2.5 + 9 Skills Installed (Workspace Auth Pending)
+          Free Local Editorial Collage Active (₹0 Credits) • Higgsfield CLI v1.2.5 Optional
         </span>
       </div>
 
@@ -297,9 +298,27 @@ export const VideoProductionWorkspace: React.FC = () => {
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F2547] dark:text-white">
-              <Film className="h-4 w-4 text-violet-600" /> Champaran Documentary Preview (2.5D + Manim)
+              <Film className="h-4 w-4 text-violet-600" />
+              {previewEdition === 'editorial'
+                ? 'Champaran Editorial Collage Preview (FREE Local Paper Style)'
+                : 'Champaran Documentary Preview (2.5D + Manim)'}
             </div>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
+              {([
+                ['editorial', 'Editorial Collage (Free)'],
+                ['doc', '2.5D Documentary'],
+              ] as const).map(([ed, label]) => (
+                <button
+                  key={ed}
+                  type="button"
+                  onClick={() => setPreviewEdition(ed)}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                    previewEdition === ed ? 'bg-[#C84B31] text-white' : 'bg-white text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
               {(['hi', 'en'] as const).map((lg) => (
                 <button
                   key={lg}
@@ -309,19 +328,19 @@ export const VideoProductionWorkspace: React.FC = () => {
                     previewLang === lg ? 'bg-violet-600 text-white' : 'bg-white text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
-                  {lg === 'hi' ? 'Hindi Documentary' : 'English Documentary'}
+                  {lg === 'hi' ? 'Hindi' : 'English'}
                 </button>
               ))}
             </div>
           </div>
           <video
-            key={previewLang}
+            key={`${previewEdition}-${previewLang}`}
             controls
             playsInline
             preload="metadata"
             className="aspect-video w-full rounded-xl bg-black"
           >
-            <source src={`${CHAMPARAN_DOC_MEDIA}/video-${previewLang}-doc-720p.mp4`} type="video/mp4" />
+            <source src={`${CHAMPARAN_DOC_MEDIA}/video-${previewLang}-${previewEdition}-720p.mp4`} type="video/mp4" />
             <track kind="subtitles" src={`${CHAMPARAN_DOC_MEDIA}/subtitles-${previewLang}.vtt`} srcLang={previewLang} label={previewLang === 'hi' ? 'Hindi' : 'English'} default />
           </video>
         </div>
